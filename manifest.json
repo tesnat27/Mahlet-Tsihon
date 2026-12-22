@@ -1,0 +1,17 @@
+{
+  "name": "ማኅሌተ ጽዮን - የካቶሊክ መዝሙር ደብተር",
+  "short_name": "ማኅሌተ ጽዮን",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3EA",
+  "theme_color": "#3B2811",
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
