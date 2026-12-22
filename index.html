@@ -4,1084 +4,1644 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#c5a45d">
+<meta name="description" content="ማኅሌተ ጽዮን - Ethiopian Catholic Hymn Book">
 <title>ማኅሌተ ጽዮን | Mahlete Tsihon</title>
 
+<link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
- --bg:#F7F3EA;
- --card:#FFFFFF;
- --ink:#3B2811;
- --muted:#8A7C68;
- --gold:#DFBE63;
- --gold2:#B88E28;
- --line:#E6D7B2;
- --halo:#F3EAD5;
- --deep:#3B2811;
- --shadow:0 8px 28px rgba(59,40,17,.07);
+  --bg:#f7f4ec;
+  --surface:#fffdf8;
+  --card:#fffdf8;
+  --text:#27251f;
+  --muted:#898477;
+  --gold:#bd994e;
+  --gold2:#e2ca8d;
+  --line:#eae3d4;
+  --input:#f5f1e8;
+  --shadow:0 8px 28px rgba(54,43,20,.07);
+  --nav:rgba(255,253,248,.96);
 }
 
-.dark {
- --bg:#080E1E;
- --card:#111B33;
- --ink:#F5EDDA;
- --muted:#A8A9B4;
- --gold:#DFBE63;
- --gold2:#B88E28;
- --line:#34405A;
- --halo:#25304A;
- --deep:#DFBE63;
- --shadow:0 8px 28px rgba(0,0,0,.2);
+body.dark {
+  --bg:#101827;
+  --surface:#172235;
+  --card:#1c2a40;
+  --text:#f5f0e4;
+  --muted:#a9b1bf;
+  --gold:#d6b56c;
+  --gold2:#f0d89c;
+  --line:#344158;
+  --input:#24334a;
+  --shadow:0 8px 28px rgba(0,0,0,.2);
+  --nav:rgba(23,34,53,.96);
 }
 
 * { box-sizing:border-box; }
 
 body {
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:"Noto Sans Ethiopic","DM Sans",sans-serif;
- transition:.25s;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans","Noto Sans Ethiopic",sans-serif;
+  transition:background .2s,color .2s;
 }
 
 button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
-button:focus-visible,input:focus-visible,textarea:focus-visible {
- outline:2px solid var(--gold2);
- outline-offset:3px;
-}
+.am { font-family:"Noto Sans Ethiopic",sans-serif; }
 
 .app {
- max-width:1000px;
- min-height:100vh;
- margin:auto;
- padding-bottom:175px;
+  max-width:760px;
+  min-height:100vh;
+  margin:auto;
+  padding-bottom:115px;
 }
 
 header {
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:20px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 18px;
+  background:var(--nav);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
 }
 
 .brand {
- display:flex;
- align-items:center;
- gap:12px;
+  display:flex;
+  align-items:center;
+  gap:11px;
 }
 
-.cross {
- width:46px;
- height:46px;
- display:grid;
- place-items:center;
- background:var(--halo);
- border:1px solid var(--line);
- border-radius:50%;
- color:var(--gold2);
- font-size:25px;
+.brand-mark {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#e5d19b,#ad873d);
+  color:#34270e;
+  font-size:24px;
 }
 
-.brand h1 { font-size:16px;margin:0; }
-.brand small { font:10px "DM Sans";letter-spacing:2px;color:var(--muted); }
-
-.round {
- width:40px;height:40px;border-radius:50%;
- border:1px solid var(--line);
- background:var(--card);color:var(--ink);
+.brand-name {
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-weight:800;
+  font-size:16px;
 }
 
-.languages {
- display:flex;
- justify-content:center;
- gap:5px;
- margin:0 auto 20px;
- width:max-content;
- background:var(--card);
- border:1px solid var(--line);
- padding:4px;
- border-radius:30px;
+.brand-sub {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-.languages button {
- border:0;background:none;color:var(--muted);
- padding:8px 16px;border-radius:25px;
+.header-actions { display:flex;gap:7px;align-items:center; }
+
+.icon-btn {
+  width:39px;
+  height:39px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
 }
 
-.languages button.active {
- background:var(--deep);
- color:white;
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:4px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
 }
 
-.dark .languages button.active { color:#080E1E; }
+.lang-switch button {
+  padding:6px 8px;
+  border:0;
+  border-radius:8px;
+  color:var(--muted);
+  background:transparent;
+  font-size:11px;
+}
 
-main { padding:0 20px; }
+.lang-switch button.active {
+  color:#2c210e;
+  background:var(--gold2);
+  font-weight:800;
+}
+
+main { padding:20px 17px; }
 
 .page { display:none; }
 .page.active { display:block; }
 
-h2 { font-size:22px;margin:12px 0 5px; }
-.muted { color:var(--muted);font-size:12px; }
-
-.search {
- display:flex;align-items:center;gap:10px;
- background:var(--card);
- border:1px solid var(--line);
- border-radius:12px;
- padding:13px 15px;
- margin:20px 0;
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
 }
 
-.search input {
- width:100%;border:0;outline:0;
- background:transparent;color:var(--ink);
+h1,h2,h3,p { margin-top:0; }
+
+h1 {
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-size:27px;
+  line-height:1.5;
+  margin:8px 0;
+}
+
+h2 { font-size:20px; }
+h3 { font-size:15px; }
+
+.muted { color:var(--muted); }
+.small { font-size:12px; }
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:27px 23px;
+  border-radius:22px;
+  color:#fff9e9;
+  background:
+    radial-gradient(circle at 85% 10%,rgba(255,231,175,.24),transparent 35%),
+    linear-gradient(135deg,#17253b,#263b55 65%,#4b3d2c);
+  box-shadow:var(--shadow);
+}
+
+.hero:after {
+  content:"✝";
+  position:absolute;
+  right:22px;
+  bottom:-35px;
+  font-size:145px;
+  color:rgba(231,204,143,.09);
+}
+
+.hero p {
+  max-width:340px;
+  color:#ded8ca;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.gold-btn {
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  background:linear-gradient(135deg,#e6d19a,#b58d43);
+  color:#2d230f;
+  font-weight:800;
+}
+
+.outline-btn {
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--text);
+  background:var(--surface);
 }
 
 .section-head {
- display:flex;justify-content:space-between;
- align-items:center;margin:24px 0 12px;
- font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:25px 0 13px;
 }
 
-.gold-card {
- padding:22px;
- min-height:155px;
- border-radius:18px;
- background:linear-gradient(120deg,#DFBE63,#B88E28);
- color:#35230E;
- position:relative;
- overflow:hidden;
+.section-head h2 { margin:0; }
+
+.card {
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--card);
+  box-shadow:var(--shadow);
 }
 
-.gold-card:after {
- content:"✝";
- position:absolute;right:20px;bottom:-40px;
- font-size:125px;opacity:.12;
+.daily-card {
+  background:linear-gradient(135deg,var(--card),var(--input));
+  border-left:3px solid var(--gold);
 }
 
-.gold-card h3 { font-size:22px;margin:15px 0 5px; }
-
-.primary {
- border:0;border-radius:10px;
- background:var(--deep);
- color:white;
- padding:12px 17px;
+.daily-title {
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-size:19px;
+  font-weight:700;
+  margin:9px 0;
 }
 
-.dark .primary { color:#080E1E; }
-
-.gold-card button {
- border:0;background:#3B2811;color:white;
- padding:10px 16px;border-radius:22px;margin-top:12px;
-}
-
-.categories {
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .category {
- background:var(--card);
- border:1px solid var(--line);
- border-radius:14px;
- padding:14px 5px;
- text-align:center;color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:15px 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  text-align:left;
 }
 
 .category-icon {
- margin:0 auto 8px;
- width:36px;height:36px;border-radius:50%;
- display:grid;place-items:center;
- background:var(--halo);color:var(--gold2);
- font-size:18px;
+  display:grid;
+  place-items:center;
+  width:37px;
+  height:37px;
+  flex-shrink:0;
+  border-radius:12px;
+  background:var(--input);
+  color:var(--gold);
+  font-size:18px;
 }
 
-.category small { font-size:10px; }
+.category strong { display:block;font-size:12px; }
+.category small { color:var(--muted);font-size:10px; }
+
+.search-wrap { position:relative;margin:15px 0; }
+
+.search-wrap input {
+  width:100%;
+  padding:14px 15px 14px 42px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
+}
+
+.search-symbol {
+  position:absolute;
+  top:12px;
+  left:14px;
+  color:var(--muted);
+}
+
+.hymn-list { display:grid;gap:9px; }
 
 .hymn-row {
- display:flex;align-items:center;gap:12px;
- background:var(--card);
- border:1px solid var(--line);
- padding:13px;border-radius:12px;
- margin:9px 0;cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  cursor:pointer;
 }
+
+.hymn-row:active { transform:scale(.99); }
 
 .hymn-number {
- width:37px;height:37px;
- display:grid;place-items:center;
- background:var(--halo);color:var(--gold2);
- border-radius:10px;font-weight:700;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  border-radius:11px;
+  background:var(--input);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
 }
 
-.hymn-row strong { font-size:13px; }
-.hymn-row small { display:block;color:var(--muted);margin-top:4px; }
-.hymn-arrow { margin-left:auto;color:var(--gold2); }
+.hymn-row-main { flex:1;min-width:0; }
 
-.back {
- border:0;background:none;color:var(--gold2);
- padding:12px 0;
+.hymn-row-title {
+  overflow:hidden;
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
-.lyric-tools {
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;
+.hymn-row-meta { color:var(--muted);font-size:10px;margin-top:4px; }
+
+.favorite-btn {
+  border:0;
+  background:transparent;
+  color:var(--gold);
+  font-size:20px;
 }
 
-.secondary {
- border:1px solid var(--line);
- background:var(--card);color:var(--ink);
- padding:9px 12px;border-radius:9px;
+.reader-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
 }
 
-.chorus {
- background:var(--halo);
- border-left:4px solid var(--gold2);
- border-radius:8px;
- padding:15px;
- margin:22px 0;
- font-weight:600;
- line-height:2.1;
+.reader-title {
+  margin:16px 0 5px;
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-size:25px;
+  line-height:1.6;
+}
+
+.reader-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+
+.reader-tools button {
+  padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--text);
+  background:var(--card);
 }
 
 .lyrics {
- white-space:pre-wrap;
- font-size:16px;
- line-height:2.1;
+  font-family:"Noto Sans Ethiopic",sans-serif;
+  font-size:18px;
+  line-height:2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
-.panel {
- background:var(--card);
- border:1px solid var(--line);
- border-radius:14px;
- padding:16px;
- margin:14px 0;
+.chorus {
+  margin:18px 0;
+  padding:15px;
+  border-left:3px solid var(--gold);
+  border-radius:0 12px 12px 0;
+  background:var(--input);
+  font-weight:700;
+  white-space:pre-wrap;
 }
 
-.setting {
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;
- padding:15px 0;
- border-bottom:1px solid var(--line);
+.stage-mode {
+  position:fixed!important;
+  inset:0!important;
+  z-index:100!important;
+  overflow-y:auto!important;
+  padding:35px 25px!important;
+  background:var(--bg)!important;
 }
 
-.setting:last-child { border:0; }
+.stage-mode .lyrics { font-size:25px!important;line-height:2.2; }
 
-.setting small {
- display:block;color:var(--muted);margin-top:4px;
+.stage-mode .stage-hide { display:none!important; }
+
+.field { margin:13px 0; }
+
+.field label {
+  display:block;
+  margin-bottom:7px;
+  font-size:12px;
+  font-weight:700;
 }
 
-input[type=checkbox],input[type=range] { accent-color:var(--gold2); }
-
-input[type=range] { max-width:125px; }
-
-.form-input {
- display:block;width:100%;
- padding:12px;margin:8px 0 15px;
- border:1px solid var(--line);
- background:var(--bg);color:var(--ink);
- border-radius:9px;
+.field input,.field textarea,.field select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--input);
+  color:var(--text);
+  outline:none;
 }
 
-.upload {
- display:block;text-align:center;
- border:1px dashed var(--gold2);
- border-radius:12px;
- padding:22px;
- background:var(--halo);
- margin:14px 0;
+.field textarea { resize:vertical;line-height:1.7; }
+
+.settings-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.upload input { display:block;margin:12px auto 0;max-width:100%; }
+.settings-row label { font-size:13px;font-weight:600; }
+
+.settings-row input[type=checkbox] { accent-color:var(--gold);width:19px;height:19px; }
+
+.bottom-nav {
+  position:fixed;
+  z-index:30;
+  bottom:0;
+  left:50%;
+  display:flex;
+  justify-content:space-around;
+  width:min(100%,760px);
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+  background:var(--nav);
+  backdrop-filter:blur(14px);
+  transform:translateX(-50%);
+}
+
+.nav-btn {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  min-width:55px;
+  padding:5px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.nav-btn span { font-size:20px; }
+.nav-btn.active { color:var(--gold);font-weight:800; }
 
 .player {
- position:fixed;
- z-index:5;
- bottom:75px;
- left:50%;
- transform:translateX(-50%);
- width:min(960px,calc(100% - 24px));
- background:var(--card);
- border:1px solid var(--line);
- border-radius:16px;
- padding:12px 15px;
- box-shadow:var(--shadow);
+  position:fixed;
+  z-index:25;
+  bottom:68px;
+  left:50%;
+  width:min(calc(100% - 20px),740px);
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  transform:translateX(-50%);
 }
 
-.player-top { display:flex;align-items:center;gap:12px; }
+.player-top { display:flex;align-items:center;gap:10px; }
 
-.play-button {
- margin-left:auto;
- border:0;
- width:43px;height:43px;
- border-radius:50%;
- background:var(--deep);
- color:white;
- font-size:18px;
+.player-info { flex:1;min-width:0; }
+
+.player-title {
+  overflow:hidden;
+  font-size:12px;
+  font-weight:800;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
-.dark .play-button { color:#080E1E; }
+.player-sub { color:var(--muted);font-size:10px; }
 
-.progress { width:100%;accent-color:var(--gold2); }
+.player-controls { display:flex;align-items:center;gap:7px; }
 
-.player-bottom {
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;
- font-size:11px;color:var(--muted);
+.player-controls button {
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font-size:17px;
 }
 
-.player-bottom button {
- border:0;background:none;color:var(--gold2);
+.player input[type=range] { width:100%;accent-color:var(--gold); }
+
+.player-options {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:10px;
 }
 
-.wave {
- display:flex;gap:3px;align-items:center;height:22px;
+.player-options select {
+  border:0;
+  color:var(--text);
+  background:transparent;
+  font-size:10px;
 }
 
-.wave span {
- width:3px;border-radius:5px;background:var(--gold2);
- animation:wave .8s infinite alternate;
- height:8px;
-}
-
-.wave span:nth-child(2n) { animation-delay:.3s; }
-.wave span:nth-child(3n) { animation-delay:.5s; }
-
-@keyframes wave {
- to { height:20px; }
-}
-
-body:not(.playing) .wave span { animation-play-state:paused; }
-
-nav {
- position:fixed;
- z-index:6;
- bottom:0;left:50%;
- transform:translateX(-50%);
- width:min(1000px,100%);
- display:flex;justify-content:space-around;
- background:var(--card);
- border-top:1px solid var(--line);
- padding:12px 5px;
-}
-
-nav button {
- background:none;border:0;
- display:grid;gap:4px;
- color:var(--muted);font-size:10px;
-}
-
-nav button span { font-size:20px; }
-nav button.active { color:var(--gold2); }
-
-.stage {
- display:none;
- position:fixed;inset:0;z-index:20;
- background:#080E1E;color:#DFBE63;
- align-items:center;justify-content:center;
- text-align:center;padding:35px;
-}
-
-.stage.open { display:flex; }
-.stage h2 { font-size:35px; }
-.stage p { font-size:25px;line-height:2.2;white-space:pre-wrap; }
-
-.stage button {
- position:absolute;right:20px;top:20px;
- background:none;border:1px solid #DFBE63;
- color:#DFBE63;padding:10px;border-radius:9px;
+.empty {
+  padding:35px 15px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
 }
 
 .toast {
- position:fixed;bottom:150px;left:50%;
- transform:translateX(-50%);
- background:var(--deep);color:white;
- padding:12px 18px;border-radius:25px;
- z-index:30;font-size:12px;
+  position:fixed;
+  z-index:20000;
+  left:50%;
+  bottom:150px;
+  padding:12px 17px;
+  border-radius:12px;
+  background:#24334a;
+  color:white;
+  font-size:12px;
+  box-shadow:var(--shadow);
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,12px);
+  transition:.2s;
 }
 
-.hide { display:none!important; }
+.toast.show { opacity:1;transform:translate(-50%,0); }
 
-@media(max-width:450px) {
- main { padding:0 14px; }
- .categories { gap:7px; }
- .category { padding:11px 3px; }
- .player { bottom:70px; }
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(10,15,28,.75);
+  backdrop-filter:blur(9px);
+  overflow-y:auto;
+}
+
+.modal.hide { display:none; }
+
+.modal-card {
+  position:relative;
+  width:min(100%,510px);
+  max-height:92vh;
+  overflow-y:auto;
+  padding:25px 21px;
+  border:1px solid rgba(197,164,93,.5);
+  border-radius:22px;
+  background:var(--card);
+  color:var(--text);
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+  animation:modalEnter .22s ease-out;
+}
+
+@keyframes modalEnter {
+  from { opacity:0;transform:translateY(14px) scale(.98); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+
+.modal-close {
+  position:absolute;
+  top:10px;
+  right:14px;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font-size:28px;
+}
+
+.shared-icon { color:var(--gold);font-size:27px;text-align:center; }
+.shared-eyebrow { margin-top:7px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:3px;text-align:center; }
+.shared-heading { margin:8px 0 5px;text-align:center; }
+.shared-subtitle { margin-bottom:20px;color:var(--muted);font-size:12px;text-align:center; }
+
+.shared-card label {
+  display:block;
+  margin:14px 0 7px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.shared-card input,.shared-card textarea {
+  box-sizing:border-box;
+  width:100%;
+  padding:12px 13px;
+  border:1px solid rgba(160,140,100,.35);
+  border-radius:11px;
+  background:var(--input);
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  resize:vertical;
+}
+
+.shared-save,.shared-cancel {
+  width:100%;
+  margin-top:16px;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  font:inherit;
+  font-weight:750;
+}
+
+.shared-save { background:linear-gradient(135deg,#d8bd7a,#aa843c);color:#171717; }
+.shared-cancel { margin-top:8px;background:transparent;color:var(--muted); }
+
+@media(min-width:600px) {
+  main { padding:25px; }
+  .category-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+@media(max-width:380px) {
+  .brand-name { font-size:13px; }
+  .lang-switch button { padding:5px; }
+  .reader-title { font-size:21px; }
 }
 </style>
 </head>
 
 <body>
-<div class="app" id="app">
+<div class="app">
 
 <header>
- <div class="brand">
-  <div class="cross">✝</div>
-  <div>
-   <h1>ማኅሌተ ጽዮን</h1>
-   <small>MAHLETE TSIHON</small>
+  <div class="brand">
+    <div class="brand-mark">✝</div>
+    <div>
+      <div class="brand-name">ማኅሌተ ጽዮን</div>
+      <div class="brand-sub">MAHLETE TSIHON</div>
+    </div>
   </div>
- </div>
- <button class="round" id="themeBtn" aria-label="Toggle theme">☾</button>
-</header>
 
-<div class="languages">
- <button class="active" data-lang="am">አማ</button>
- <button data-lang="gez">ግዕዝ</button>
- <button data-lang="en">EN</button>
-</div>
+  <div class="header-actions">
+    <div class="lang-switch">
+      <button id="lang-am" class="active" onclick="setLanguage('am')">አማ</button>
+      <button id="lang-gez" onclick="setLanguage('gez')">ግዕ</button>
+      <button id="lang-en" onclick="setLanguage('en')">EN</button>
+    </div>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
 
 <main>
 
 <!-- HOME -->
-<section class="page active" id="home">
- <h2 id="welcome">ሰላም ለእርስዎ</h2>
- <p class="muted" id="welcomeSub">በመዝሙር እና በጸሎት ወደ እግዚአብሔር ቅረቡ።</p>
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">WELCOME · እንኳን ደህና መጡ</div>
+    <h1>በመዝሙር እና በምስጋና</h1>
+    <p>Discover, read, and sing Ethiopian Catholic hymns. A sacred collection for prayer, worship, and praise.</p>
+    <button class="gold-btn" onclick="showPage('library')">Explore Hymns →</button>
+  </div>
 
- <div class="search">
-  🔍
-  <input id="search" placeholder="በቁጥር፣ በርዕስ ወይም በግጥም ፈልግ...">
- </div>
+  <div class="section-head">
+    <h2>የዕለቱ መዝሙር</h2>
+    <span class="eyebrow">HYMN OF THE DAY</span>
+  </div>
 
- <div class="section-head">
-  <span id="dailyTitle">✦ የዕለቱ መዝሙር</span>
-  <small class="muted">DAILY HYMN</small>
- </div>
+  <div class="card daily-card" id="dailyCard"></div>
 
- <div class="gold-card">
-  <small>SACRED SELECTION ✝</small>
-  <h3 id="dailyName">አንተ ብርሃናችን</h3>
-  <div>HYMN 001</div>
-  <button id="dailyOpen">መዝሙሩን ክፈት →</button>
- </div>
+  <div class="section-head">
+    <h2>የመዝሙር ምድቦች</h2>
+    <button class="outline-btn" onclick="showPage('library')">View all</button>
+  </div>
 
- <div class="section-head"><span id="categoryTitle">የመዝሙር ምድቦች</span></div>
- <div class="categories" id="categories"></div>
+  <div class="category-grid" id="homeCategories"></div>
 
- <div class="section-head"><span id="libraryHeading">የመዝሙር መዝገብ</span></div>
- <div id="hymnList"></div>
+  <div class="section-head">
+    <h2>የቅርብ ጊዜ መዝሙሮች</h2>
+    <button class="outline-btn" onclick="showPage('library')">All hymns</button>
+  </div>
+
+  <div class="hymn-list" id="recentHymns"></div>
 </section>
 
 <!-- LIBRARY -->
-<section class="page" id="library">
- <h2>የመዝሙር መዝገብ</h2>
- <p class="muted">Sacred Ethiopian Catholic Hymn Collection</p>
- <div class="search">
-  🔍 <input id="librarySearch" placeholder="Search hymns...">
- </div>
- <div id="libraryList"></div>
+<section id="page-library" class="page">
+  <div class="eyebrow">COLLECTION</div>
+  <h1>የመዝሙር መዝገብ</h1>
+  <p class="muted small">Search and explore your hymn collection.</p>
+
+  <div class="search-wrap">
+    <span class="search-symbol">⌕</span>
+    <input id="searchInput" type="search" placeholder="Search hymns..." oninput="renderList()">
+  </div>
+
+  <div class="category-grid" id="libraryCategories"></div>
+  <div class="section-head">
+    <h2 id="libraryHeading">All Hymns</h2>
+    <span class="muted small" id="hymnCount"></span>
+  </div>
+  <div class="hymn-list" id="hymnList"></div>
 </section>
 
-<!-- SCANNER -->
-<section class="page" id="scanner">
- <h2>📷 በፎቶ መዝሙር አስገባ</h2>
- <p class="muted">AI Smart Hymn Scanner · Photo-to-Hymn Importer</p>
-
- <div class="panel">
-  <strong>① የመዝሙር ገጽ ይምረጡ</strong>
-  <label class="upload">
-   📷
-   <br>Take Photo / Choose Image
-   <input type="file" id="scanImage" accept="image/*" capture="environment">
-  </label>
-  <div id="preview"></div>
-  <p class="muted">Automatic AI recognition requires a connected Vision AI API. You can edit recognized text below.</p>
- </div>
-
- <div class="panel">
-  <strong>② የመዝሙሩን መረጃ ያስገቡ</strong>
-
-  <label>Title / ርዕስ</label>
-  <input class="form-input" id="newTitle" placeholder="የመዝሙሩ ርዕስ">
-
-  <label>Hymn Number / ቁጥር</label>
-  <input class="form-input" id="newNumber" type="number">
-
-  <label>Category</label>
-  <select class="form-input" id="newCategory">
-   <option value="0">የመግቢያ</option>
-   <option value="1">የንስሐ</option>
-   <option value="2">የመስዋዕት</option>
-   <option value="3">የቁርባን</option>
-   <option value="4">የእመቤታችን</option>
-   <option value="5">የበዓላት</option>
-  </select>
-
-  <label>Chorus / አዝማች</label>
-  <textarea class="form-input" id="newChorus" rows="3"></textarea>
-
-  <label>Stanzas / ግጥም</label>
-  <textarea class="form-input" id="newLyrics" rows="7"></textarea>
-
-  <button class="primary" id="saveHymn">✦ መዝሙሩን አስቀምጥ</button>
- </div>
-</section>
-
-<!-- SETTINGS -->
-<section class="page" id="settings">
- <h2>ቅንብር / Settings</h2>
- <p class="muted">Personalize your sacred experience.</p>
-
- <div class="panel">
-  <div class="setting">
-   <div><strong>Language / ቋንቋ</strong><small>App language</small></div>
-   <select id="settingLang" class="secondary">
-    <option value="am">አማርኛ</option>
-    <option value="gez">ግዕዝ</option>
-    <option value="en">English</option>
-   </select>
-  </div>
-
-  <div class="setting">
-   <div><strong>Dark Mode</strong><small>Midnight Royal Navy & Gold</small></div>
-   <input type="checkbox" id="darkToggle">
-  </div>
-
-  <div class="setting">
-   <div><strong>Font Size</strong><small>Reading comfort</small></div>
-   <input type="range" id="fontSize" min="12" max="28" value="16">
-  </div>
-
-  <div class="setting">
-   <div><strong>Line Spacing</strong><small>Lyrics readability</small></div>
-   <input type="range" id="lineSpacing" min="15" max="30" value="21">
-  </div>
-
-  <div class="setting">
-   <div><strong>ስክሪኑ እንዳይጠፋ</strong><small>Keep screen awake</small></div>
-   <input type="checkbox" id="keepAwake">
-  </div>
-
-  <div class="setting">
-   <div><strong>Show Musical Chords</strong><small>Display chord annotations</small></div>
-   <input type="checkbox" id="showChords">
-  </div>
- </div>
-
- <div class="panel">
-  <strong>🎵 Offline Audio Manager</strong>
-  <label class="upload">
-   📥 Import MP3 from Phone / Telegram
-   <input type="file" id="audioImport" accept="audio/*">
-  </label>
-  <div id="audioInfo" class="muted">No audio imported.</div>
- </div>
-
- <div class="panel">
-  <strong>About ማኅሌተ ጽዮን</strong>
-  <p class="muted">A sacred home for Ethiopian Catholic hymnody, prayer and worship.</p>
-  Version 1.0 · Sacred Luxury Edition
- </div>
+<!-- FAVORITES -->
+<section id="page-favorites" class="page">
+  <div class="eyebrow">YOUR COLLECTION</div>
+  <h1>የምወዳቸው</h1>
+  <p class="muted small">Your saved favorite hymns.</p>
+  <div class="hymn-list" id="favoriteList"></div>
 </section>
 
 <!-- READER -->
-<section class="page" id="reader">
- <button class="back" id="backBtn">← Back to Library</button>
-
- <div class="lyric-tools">
-  <div>
-   <small class="muted" id="readingNumber">HYMN 001</small>
-   <h2 id="readingTitle"></h2>
+<section id="page-reader" class="page">
+  <div class="reader-top stage-hide">
+    <button class="outline-btn" onclick="showPage('library')">← Back</button>
+    <button class="favorite-btn" id="readerFavorite" onclick="toggleFavorite(currentHymn)">♡</button>
   </div>
-  <div>
-   <button class="secondary" id="fontMinus">ሀ−</button>
-   <button class="secondary" id="fontPlus">ሀ+</button>
+
+  <div id="readerContent">
+    <div class="empty">Select a hymn to read.</div>
   </div>
- </div>
 
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0">
-  <button class="secondary" id="favoriteBtn">♡ Favorite</button>
-  <button class="secondary" id="stageBtn">📺 Stage Mode</button>
-  <button class="secondary" id="readerPlay">▶ Play</button>
- </div>
+  <div class="reader-tools stage-hide">
+    <button onclick="changeFont(-1)">A−</button>
+    <button onclick="changeFont(1)">A+</button>
+    <button onclick="toggleStage()">⛶ Stage mode</button>
+    <button onclick="playCurrentHymn()">▶ Play</button>
+  </div>
+</section>
 
- <div class="chorus" id="readingChorus"></div>
- <div class="lyrics" id="readingLyrics"></div>
+<!-- SCANNER / ADD -->
+<section id="page-scanner" class="page">
+  <div class="eyebrow">ADD TO COLLECTION</div>
+  <h1>መዝሙር ጨምር</h1>
+  <p class="muted small">Import a hymn image or enter its text below.</p>
+
+  <div class="card">
+    <h3>Scan hymn image</h3>
+    <p class="muted small">Choose a photo of a hymn. You can then type or correct its text.</p>
+    <div class="field">
+      <label>Choose image</label>
+      <input type="file" id="hymnImage" accept="image/*" capture="environment" onchange="previewImage(event)">
+    </div>
+    <img id="imagePreview" alt="Hymn preview" style="display:none;width:100%;border-radius:12px;margin-top:10px">
+    <p class="muted small">Automatic text recognition requires an OCR service. Manual entry is available below.</p>
+  </div>
+
+  <div class="section-head"><h2>Enter hymn details</h2></div>
+
+  <div class="card">
+    <div class="field">
+      <label>Hymn title</label>
+      <input id="newTitle" placeholder="የመዝሙር ርዕስ">
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <select id="newCategory">
+        <option>Worship</option>
+        <option>Mary</option>
+        <option>Jesus Christ</option>
+        <option>Saints</option>
+        <option>Holy Cross</option>
+        <option>Feasts</option>
+        <option>Prayer</option>
+        <option>Shared Hymns</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>አዝማች · Chorus</label>
+      <textarea id="newChorus" rows="3" placeholder="Enter chorus"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Verses / ስንኞች</label>
+      <textarea id="newLyrics" rows="8" placeholder="Verse 1&#10;&#10;Verse 2"></textarea>
+    </div>
+
+    <button class="gold-btn" style="width:100%" onclick="addHymn()">＋ Save Hymn</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="page-settings" class="page">
+  <div class="eyebrow">PREFERENCES</div>
+  <h1>ቅንብሮች</h1>
+
+  <div class="card">
+    <div class="settings-row">
+      <label>Dark theme</label>
+      <input type="checkbox" id="darkSetting" onchange="setTheme(this.checked)">
+    </div>
+
+    <div class="settings-row">
+      <label>Keep screen awake while reading</label>
+      <input type="checkbox" id="wakeSetting" onchange="setWakeSetting(this.checked)">
+    </div>
+
+    <div class="settings-row">
+      <label>Show chords</label>
+      <input type="checkbox" id="chordSetting" onchange="setPreference('chords',this.checked)">
+    </div>
+
+    <div class="settings-row">
+      <label>Font size</label>
+      <select id="fontSetting" onchange="setFontSize(this.value)">
+        <option value="16">Small</option>
+        <option value="18">Normal</option>
+        <option value="20">Large</option>
+        <option value="23">Extra large</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <label>Line spacing</label>
+      <select id="spacingSetting" onchange="setSpacing(this.value)">
+        <option value="1.6">Compact</option>
+        <option value="2" selected>Comfortable</option>
+        <option value="2.4">Wide</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Audio library</h2></div>
+  <div class="card">
+    <p class="muted small">Import an MP3 file from your device.</p>
+    <input type="file" accept="audio/*" id="audioImport" onchange="importAudio(event)">
+  </div>
+
+  <div class="section-head"><h2>About</h2></div>
+  <div class="card">
+    <div class="brand-name">ማኅሌተ ጽዮን</div>
+    <p class="muted small">Ethiopian Catholic Hymn Book</p>
+    <p class="muted small">A digital collection for prayer, worship, and praise.</p>
+    <p class="muted small">Version 1.1</p>
+  </div>
 </section>
 
 </main>
 
 <!-- AUDIO PLAYER -->
-<div class="player">
- <div class="player-top">
-  <div class="cross" style="width:35px;height:35px;font-size:18px">✝</div>
-  <div>
-   <strong id="playerName">አንተ ብርሃናችን</strong>
-   <div class="wave" id="wave"></div>
+<div class="player" id="audioPlayer">
+  <div class="player-top">
+    <div class="player-info">
+      <div class="player-title" id="playerTitle">No audio selected</div>
+      <div class="player-sub" id="playerSub">Mahlete Tsihon</div>
+    </div>
+    <div class="player-controls">
+      <button onclick="toggleRepeat()" id="repeatButton" title="Repeat">↻</button>
+      <button onclick="toggleAudio()" id="playButton" title="Play">▶</button>
+    </div>
   </div>
-  <button class="play-button" id="playBtn">▶</button>
- </div>
 
- <input class="progress" type="range" id="progress" min="0" max="100" value="0">
+  <input type="range" id="audioSeek" min="0" max="100" value="0" oninput="seekAudio(this.value)">
 
- <div class="player-bottom">
-  <span id="elapsed">0:00</span>
-  <div>
-   <button id="repeatBtn">↻</button>
-   <select id="speed" class="secondary">
-    <option value="0.75">0.75x</option>
-    <option value="1" selected>1.0x</option>
-    <option value="1.25">1.25x</option>
-   </select>
-   <button id="importBtn">📥 ድምጽ</button>
+  <div class="player-options">
+    <span id="audioTime">0:00 / 0:00</span>
+    <select id="audioSpeed" onchange="changeSpeed(this.value)">
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+    <label style="cursor:pointer">
+      ＋ MP3
+      <input type="file" accept="audio/*" hidden onchange="importAudio(event)">
+    </label>
   </div>
-  <span id="duration">0:00</span>
- </div>
-
- <input type="file" id="quickAudio" accept="audio/*" hidden>
 </div>
 
-<audio id="audio"></audio>
-
-<!-- NAVIGATION -->
-<nav>
- <button class="active" data-page="home"><span>⌂</span>ቤት</button>
- <button data-page="library"><span>♬</span>መዝገብ</button>
- <button data-page="scanner"><span>▧</span>ስካነር</button>
- <button data-page="settings"><span>⚙</span>ቅንብር</button>
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-page="library" onclick="showPage('library')"><span>♫</span>Hymns</button>
+  <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><span>♡</span>Saved</button>
+  <button class="nav-btn" data-page="scanner" onclick="showPage('scanner')"><span>＋</span>Add</button>
+  <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button>
 </nav>
 
-<!-- STAGE MODE -->
-<div class="stage" id="stage">
- <button id="exitStage">✕ EXIT STAGE</button>
- <div>
-  <div style="font-size:48px">✝</div>
-  <h2 id="stageTitle"></h2>
-  <p id="stageLyrics"></p>
- </div>
+<div id="toast" class="toast"></div>
+
+<!-- SAVE SHARED HYMN MODAL -->
+<div id="sharedHymnModal" class="modal hide" role="dialog"
+     aria-modal="true" aria-labelledby="sharedModalTitle">
+  <div class="modal-card shared-card">
+    <button class="modal-close" onclick="closeSharedHymnModal()" aria-label="Close">×</button>
+
+    <div class="shared-icon">✦</div>
+    <div class="shared-eyebrow">MAHLETE TSIHON</div>
+    <h2 class="shared-heading" id="sharedModalTitle">Save Shared Hymn</h2>
+    <p class="shared-subtitle">Your shared text has been arranged as a hymn.</p>
+
+    <label for="sharedTitle">Hymn title</label>
+    <input id="sharedTitle" type="text" placeholder="Hymn title">
+
+    <label for="sharedChorus">አዝማች · Chorus</label>
+    <textarea id="sharedChorus" rows="3" placeholder="Enter the chorus"></textarea>
+
+    <label for="sharedVerses">Verses</label>
+    <textarea id="sharedVerses" rows="7" placeholder="Verse 1&#10;&#10;Verse 2"></textarea>
+
+    <button class="shared-save" onclick="saveSharedHymn()">Save to My Hymns</button>
+    <button class="shared-cancel" onclick="closeSharedHymnModal()">Cancel</button>
+  </div>
 </div>
 
-<div class="toast hide" id="toast"></div>
-
-</div>
+<audio id="audioElement"></audio>
 
 <script>
-(() => {
-"use strict";
+// ==================================================
+// APP DATA AND STORAGE
+// ==================================================
 
-const $ = id => document.getElementById(id);
-
-const categories = [
- ["የመግቢያ","Entrance","መግቢያ","✝"],
- ["የንስሐ","Repentance","ንስሐ","♡"],
- ["የመስዋዕት","Offering","መስዋዕት","♜"],
- ["የቁርባን","Communion","ቁርባን","✧"],
- ["የእመቤታችን","Our Lady","እመቤታችን","✿"],
- ["የበዓላት","Feasts","በዓላት","☼"]
+const DEFAULT_HYMNS = [
+  {
+    n:1,
+    cat:"Worship",
+    am:"ለእግዚአብሔር እናመስግን",
+    gez:"ለእግዚአብሔር እናመስግን",
+    en:"Let Us Praise the Lord",
+    chorus:"ለእግዚአብሔር እናመስግን\nስሙንም በደስታ እናክብር",
+    lyrics:"የምስጋና ድምፃችንን እናቅርብ\nበፍቅሩ ሁልጊዜ እንኖር\n\nበቸርነቱ ተስፋ እናድርግ\nበቅዱስ ስሙ እንመካ"
+  },
+  {
+    n:2,
+    cat:"Mary",
+    am:"እመቤታችን ማርያም",
+    gez:"እመቤታችን ማርያም",
+    en:"Our Lady Mary",
+    chorus:"እመቤታችን ማርያም\nለእኛ ምልጃ አድርጊ",
+    lyrics:"በቅድስና የተመረጥሽ\nየጌታችን እናት የሆንሽ\n\nበፍቅርሽ ልባችንን አጽናኚ\nወደ ልጅሽ መንገድ ምራን"
+  },
+  {
+    n:3,
+    cat:"Jesus Christ",
+    am:"ኢየሱስ ጌታችን",
+    gez:"ኢየሱስ ጌታችን",
+    en:"Jesus Our Lord",
+    chorus:"ኢየሱስ ጌታችን\nአንተ የሕይወታችን ብርሃን",
+    lyrics:"በፍቅርህ ዓለምን አበራህ\nለሰው ልጆች ተስፋን ሰጠህ\n\nበምሕረትህ አቅፈን\nበመንገድህ አጽናን"
+  },
+  {
+    n:4,
+    cat:"Holy Cross",
+    am:"ቅዱስ መስቀል",
+    gez:"ቅዱስ መስቀል",
+    en:"The Holy Cross",
+    chorus:"ቅዱስ መስቀል የድኅነታችን ምልክት",
+    lyrics:"በመስቀሉ ፍቅር ተገለጠ\nየሕይወት ተስፋ ተሰጠን\n\nበእምነት እንቁም በፊቱ\nበምስጋና እናክብረው"
+  }
 ];
 
-const samples = [
- {
-  n:1,cat:0,
-  am:"አንተ ብርሃናችን",
-  gez:"አንተ ብርሃነ ዓለም",
-  en:"You Are Our Light",
-  chorus:"አዝማች፡- አንተ ብርሃናችን፣ አንተ ተስፋችን።",
-  lyrics:"አንተ ብርሃናችን፣ አንተ ተስፋችን።\nበፊትህ እንቆማለን፣ ጌታ ሆይ ስማን።\n\nአዝማች፡- አንተ ብርሃናችን፣ አንተ ተስፋችን።"
- },
- {
-  n:2,cat:1,
-  am:"ጌታ ሆይ ማረን",
-  gez:"ኪርያላይሶን",
-  en:"Lord Have Mercy",
-  chorus:"አዝማች፡- ጌታ ሆይ ማረን።",
-  lyrics:"ጌታ ሆይ ማረን፣ ክርስቶስ ሆይ ማረን።\nለኃጢአታችን ይቅርታ ስጠን።\n\nአዝማች፡- ጌታ ሆይ ማረን።"
- },
- {
-  n:3,cat:3,
-  am:"የሕይወት እንጀራ",
-  gez:"ኅብስተ ሕይወት",
-  en:"Bread of Life",
-  chorus:"አዝማች፡- ክርስቶስ የሕይወት እንጀራ ነው።",
-  lyrics:"የሕይወት እንጀራ ከሰማይ ወረደ።\nበቅዱስ ቁርባን ሕይወትን ሰጠን።\n\nአዝማች፡- ክርስቶስ የሕይወት እንጀራ ነው።"
- }
-];
-
-let hymns = [...samples];
-let current = hymns[0];
-let lang = "am";
-let favorites = new Set();
+let hymns = loadJSON("mahlete_hymns",DEFAULT_HYMNS);
+let favorites = loadJSON("mahlete_favorites",[]);
+let currentHymn = null;
+let currentCategory = "";
+let currentLanguage = localStorage.getItem("mahlete_language") || "am";
+let fontSize = Number(localStorage.getItem("mahlete_font") || 18);
+let lineSpacing = localStorage.getItem("mahlete_spacing") || "2";
+let wakeEnabled = localStorage.getItem("mahlete_wake") === "true";
+let chordsEnabled = localStorage.getItem("mahlete_chords") === "true";
 let wakeLock = null;
-let audioUrl = null;
-let repeat = false;
-let currentFont = 16;
+let repeatEnabled = false;
+let currentAudioURL = null;
 
-const translations = {
- am:["ሰላም ለእርስዎ","በመዝሙር እና በጸሎት ወደ እግዚአብሔር ቅረቡ።","የዕለቱ መዝሙር","የመዝሙር ምድቦች","የመዝሙር መዝገብ"],
- gez:["ሰላም ለኵልክሙ","በመዝሙር ወስብሐት ንቅረብ ኀበ እግዚአብሔር።","መዝሙረ ዕለት","ክፍለ መዝሙር","መዝገበ መዝሙር"],
- en:["Peace be with you","Draw closer to God through hymn and prayer.","Hymn of the Day","Liturgical Categories","Hymn Library"]
-};
-
-function title(h) {
- return h[lang] || h.am;
-}
-
-function notify(message) {
- const t = $("toast");
- t.textContent = message;
- t.classList.remove("hide");
- clearTimeout(notify.timer);
- notify.timer = setTimeout(() => t.classList.add("hide"),2500);
+function loadJSON(key,fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function save() {
- try {
-  localStorage.setItem("mahlete-hymns",JSON.stringify(hymns));
-  localStorage.setItem("mahlete-favorites",JSON.stringify([...favorites]));
- } catch(e) {
-  notify("Storage limit reached.");
- }
+  localStorage.setItem("mahlete_hymns",JSON.stringify(hymns));
+  localStorage.setItem("mahlete_favorites",JSON.stringify(favorites));
 }
 
-function load() {
- try {
-  const saved = localStorage.getItem("mahlete-hymns");
-  if(saved) {
-   const parsed = JSON.parse(saved);
-   if(Array.isArray(parsed)) hymns = parsed;
-  }
-  favorites = new Set(JSON.parse(localStorage.getItem("mahlete-favorites") || "[]"));
-  const theme = localStorage.getItem("mahlete-theme");
-  if(theme === "dark") document.body.classList.add("dark");
-  const savedLang = localStorage.getItem("mahlete-language");
-  if(savedLang && translations[savedLang]) lang = savedLang;
- } catch(e) {}
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=>el.classList.remove("show"),2400);
 }
+
+function hymnTitle(hymn) {
+  return hymn[currentLanguage] || hymn.am || hymn.en || "Untitled Hymn";
+}
+
+// ==================================================
+// NAVIGATION
+// ==================================================
+
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+  const target = document.getElementById("page-"+name);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===name);
+  });
+
+  if (name==="library") renderList();
+  if (name==="favorites") renderFavorites();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ==================================================
+// LANGUAGE AND THEME
+// ==================================================
+
+function setLanguage(language) {
+  currentLanguage = language;
+  localStorage.setItem("mahlete_language",language);
+
+  document.querySelectorAll(".lang-switch button").forEach(button=>{
+    button.classList.remove("active");
+  });
+
+  document.getElementById("lang-"+language).classList.add("active");
+
+  renderAll();
+
+  if (currentHymn) openHymn(currentHymn);
+}
+
+function toggleTheme() {
+  setTheme(!document.body.classList.contains("dark"));
+}
+
+function setTheme(enabled) {
+  document.body.classList.toggle("dark",enabled);
+  localStorage.setItem("mahlete_theme",enabled?"dark":"light");
+
+  const checkbox = document.getElementById("darkSetting");
+  if (checkbox) checkbox.checked = enabled;
+}
+
+// ==================================================
+// CATEGORIES AND LIBRARY
+// ==================================================
+
+const CATEGORY_INFO = [
+  {name:"Worship",icon:"✝",description:"Praise and worship"},
+  {name:"Mary",icon:"✿",description:"Hymns to the Virgin Mary"},
+  {name:"Jesus Christ",icon:"☼",description:"Praise to Christ"},
+  {name:"Saints",icon:"✧",description:"Saints and holy ones"},
+  {name:"Holy Cross",icon:"✝",description:"The Holy Cross"},
+  {name:"Feasts",icon:"♔",description:"Church celebrations"},
+  {name:"Prayer",icon:"🙏",description:"Prayer and devotion"},
+  {name:"Shared Hymns",icon:"↗",description:"Shared with the app"}
+];
 
 function renderCategories() {
- $("categories").innerHTML = categories.map((c,i) => `
-  <button class="category" data-category="${i}">
-   <div class="category-icon">${c[3]}</div>
-   <small>${lang === "en" ? c[1] : c[0]}</small>
-  </button>
- `).join("");
+  const html = CATEGORY_INFO.map(category=>`
+    <button class="category" onclick="filterCategory('${category.name}')">
+      <span class="category-icon">${category.icon}</span>
+      <span>
+        <strong>${category.name}</strong>
+        <small>${category.description}</small>
+      </span>
+    </button>
+  `).join("");
 
- document.querySelectorAll("[data-category]").forEach(btn => {
-  btn.onclick = () => renderList("",Number(btn.dataset.category));
- });
+  document.getElementById("homeCategories").innerHTML=html;
+  document.getElementById("libraryCategories").innerHTML=html;
 }
 
-function row(h) {
- return `
- <div class="hymn-row" data-id="${h.n}">
-  <div class="hymn-number">${String(h.n).padStart(3,"0")}</div>
-  <div>
-   <strong>${escapeHTML(title(h))}</strong>
-   <small>${categories[h.cat]?.[lang === "en" ? 1 : 0] || ""} ${favorites.has(h.n) ? "♥" : ""}</small>
-  </div>
-  <span class="hymn-arrow">›</span>
- </div>`;
-}
-
-function escapeHTML(s) {
- return String(s).replace(/[&<>"']/g,c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#039;"
- }[c]));
-}
-
-function renderList(query="",category=null) {
- const q = query.toLowerCase();
-
- const list = hymns.filter(h =>
-  (category === null || h.cat === category) &&
-  `${h.n} ${h.am} ${h.gez} ${h.en} ${h.lyrics}`.toLowerCase().includes(q)
- );
-
- const html = list.map(row).join("") || '<p class="muted">No hymns found.</p>';
-
- $("hymnList").innerHTML = html;
- $("libraryList").innerHTML = html;
-
- document.querySelectorAll(".hymn-row").forEach(el => {
-  el.onclick = () => openHymn(Number(el.dataset.id));
- });
-}
-
-function setLanguage(l) {
- lang = l;
- localStorage.setItem("mahlete-language",l);
-
- document.querySelectorAll("[data-lang]").forEach(b =>
-  b.classList.toggle("active",b.dataset.lang === l)
- );
-
- $("settingLang").value = l;
-
- const w = translations[l];
-
- $("welcome").textContent = w[0];
- $("welcomeSub").textContent = w[1];
- $("dailyTitle").textContent = "✦ " + w[2];
- $("categoryTitle").textContent = w[3];
- $("libraryHeading").textContent = w[4];
-
- renderCategories();
- renderList($("search").value);
-
- $("dailyName").textContent = title(hymns[0]);
-
- if($("reader").classList.contains("active")) {
-  openHymn(current.n);
- }
-}
-
-function openHymn(n) {
- current = hymns.find(h => h.n === n);
- if(!current) return;
-
- $("readingNumber").textContent = "HYMN " + String(n).padStart(3,"0");
- $("readingTitle").textContent = title(current);
- $("readingChorus").textContent = current.chorus;
- $("readingLyrics").textContent = current.lyrics;
- $("playerName").textContent = title(current);
-
- $("favoriteBtn").textContent = favorites.has(n) ? "♥ Favorite" : "♡ Favorite";
-
- showPage("reader");
-}
-
-function showPage(page) {
- document.querySelectorAll(".page").forEach(p =>
-  p.classList.toggle("active",p.id === page)
- );
-
- document.querySelectorAll("nav button").forEach(b =>
-  b.classList.toggle("active",b.dataset.page === page)
- );
-}
-
-function formatTime(seconds) {
- if(!Number.isFinite(seconds)) return "0:00";
- return Math.floor(seconds/60) + ":" + String(Math.floor(seconds%60)).padStart(2,"0");
-}
-
-function importAudio(file) {
- if(!file || !file.type.startsWith("audio/")) {
-  notify("Please select a valid audio file.");
-  return;
- }
-
- if(audioUrl) URL.revokeObjectURL(audioUrl);
-
- audioUrl = URL.createObjectURL(file);
- $("audio").src = audioUrl;
- $("playerName").textContent = file.name;
- $("audioInfo").textContent = file.name + " · " + (file.size/1048576).toFixed(2) + " MB";
-
- notify("Audio ready to play.");
-}
-
-function setup() {
- load();
- renderCategories();
- renderList();
- setLanguage(lang);
-
- $("themeBtn").onclick = () => {
-  document.body.classList.toggle("dark");
-  localStorage.setItem("mahlete-theme",document.body.classList.contains("dark") ? "dark" : "light");
-  $("darkToggle").checked = document.body.classList.contains("dark");
- };
-
- $("darkToggle").checked = document.body.classList.contains("dark");
-
- $("darkToggle").onchange = e => {
-  document.body.classList.toggle("dark",e.target.checked);
-  localStorage.setItem("mahlete-theme",e.target.checked ? "dark" : "light");
- };
-
- document.querySelectorAll("[data-lang]").forEach(b =>
-  b.onclick = () => setLanguage(b.dataset.lang)
- );
-
- $("settingLang").onchange = e => setLanguage(e.target.value);
-
- document.querySelectorAll("nav button").forEach(b =>
-  b.onclick = () => showPage(b.dataset.page)
- );
-
- $("search").oninput = e => renderList(e.target.value);
- $("librarySearch").oninput = e => renderList(e.target.value);
-
- $("dailyOpen").onclick = () => openHymn(hymns[0].n);
-
- $("backBtn").onclick = () => showPage("library");
-
- $("favoriteBtn").onclick = () => {
-  if(favorites.has(current.n)) favorites.delete(current.n);
-  else favorites.add(current.n);
-
-  $("favoriteBtn").textContent = favorites.has(current.n) ? "♥ Favorite" : "♡ Favorite";
-  save();
+function filterCategory(category) {
+  currentCategory = currentCategory===category?"":category;
+  document.getElementById("libraryHeading").textContent =
+    currentCategory || "All Hymns";
+  showPage("library");
   renderList();
- };
+}
 
- $("fontMinus").onclick = () => {
-  currentFont = Math.max(12,currentFont-1);
-  $("readingLyrics").style.fontSize = currentFont + "px";
- };
+function renderList() {
+  const query = (document.getElementById("searchInput")?.value || "").toLowerCase();
 
- $("fontPlus").onclick = () => {
-  currentFont = Math.min(30,currentFont+1);
-  $("readingLyrics").style.fontSize = currentFont + "px";
- };
+  const filtered = hymns.filter(hymn=>{
+    const content = [
+      hymn.am,hymn.gez,hymn.en,hymn.chorus,hymn.lyrics,hymn.cat
+    ].join(" ").toLowerCase();
 
- $("fontSize").oninput = e => {
-  currentFont = Number(e.target.value);
-  $("readingLyrics").style.fontSize = currentFont + "px";
-  $("readingChorus").style.fontSize = currentFont + "px";
- };
+    return content.includes(query) &&
+      (!currentCategory || hymn.cat===currentCategory);
+  });
 
- $("lineSpacing").oninput = e => {
-  $("readingLyrics").style.lineHeight = Number(e.target.value)/10;
- };
+  document.getElementById("hymnCount").textContent =
+    filtered.length+" hymns";
 
- $("stageBtn").onclick = () => {
-  $("stageTitle").textContent = title(current);
-  $("stageLyrics").textContent = current.lyrics;
-  $("stage").classList.add("open");
- };
+  document.getElementById("hymnList").innerHTML =
+    filtered.length ? filtered.map(hymn=>hymnRow(hymn)).join("") :
+    '<div class="empty">No hymns found.</div>';
+}
 
- $("exitStage").onclick = () => $("stage").classList.remove("open");
+function hymnRow(hymn) {
+  const favorite = favorites.includes(hymn.n);
 
- $("readerPlay").onclick = () => $("playBtn").click();
+  return `
+    <div class="hymn-row" onclick="openHymn(${hymn.n})">
+      <div class="hymn-number">${hymn.n}</div>
+      <div class="hymn-row-main">
+        <div class="hymn-row-title">${escapeHTML(hymnTitle(hymn))}</div>
+        <div class="hymn-row-meta">${escapeHTML(hymn.cat || "Hymn")}</div>
+      </div>
+      <button class="favorite-btn" onclick="event.stopPropagation();toggleFavorite(${hymn.n})">
+        ${favorite?"♥":"♡"}
+      </button>
+    </div>
+  `;
+}
 
- $("playBtn").onclick = () => {
-  const audio = $("audio");
+function renderFavorites() {
+  const selected = hymns.filter(h=>favorites.includes(h.n));
 
-  if(!audio.src) {
-   notify("Please import an MP3 file first.");
-   return;
+  document.getElementById("favoriteList").innerHTML =
+    selected.length ? selected.map(h=>hymnRow(h)).join("") :
+    '<div class="empty">Your favorite hymns will appear here.</div>';
+}
+
+function renderAll() {
+  renderCategories();
+  renderList();
+  renderFavorites();
+  renderHome();
+}
+
+function renderHome() {
+  const daily = hymns[0];
+
+  document.getElementById("dailyCard").innerHTML = daily ? `
+    <div class="eyebrow">TODAY'S HYMN · NO. ${daily.n}</div>
+    <div class="daily-title">${escapeHTML(hymnTitle(daily))}</div>
+    <p class="muted small">${escapeHTML(daily.cat || "Hymn")}</p>
+    <button class="gold-btn" onclick="openHymn(${daily.n})">Read hymn →</button>
+  ` : '<p class="muted">Add your first hymn to begin.</p>';
+
+  document.getElementById("recentHymns").innerHTML =
+    hymns.slice(-3).reverse().map(h=>hymnRow(h)).join("");
+}
+
+// ==================================================
+// HYMN READER
+// ==================================================
+
+function openHymn(number) {
+  const hymn = hymns.find(h=>h.n===Number(number));
+  if (!hymn) return;
+
+  currentHymn = hymn.n;
+
+  const content = document.getElementById("readerContent");
+  const chorus = hymn.chorus || "";
+  const lyrics = hymn.lyrics || "";
+
+  content.innerHTML = `
+    <div class="eyebrow">${escapeHTML(hymn.cat || "HYMN")} · NO. ${hymn.n}</div>
+    <h1 class="reader-title">${escapeHTML(hymnTitle(hymn))}</h1>
+    ${hymn.en && currentLanguage!=="en" ?
+      `<p class="muted small">${escapeHTML(hymn.en)}</p>`:""}
+    ${chorus?`
+      <div class="chorus">
+        <div class="eyebrow">አዝማች · CHORUS</div>
+        <div>${escapeHTML(chorus)}</div>
+      </div>`:""}
+    <div class="lyrics" id="readerLyrics">${escapeHTML(lyrics)}</div>
+  `;
+
+  document.getElementById("readerFavorite").textContent =
+    favorites.includes(hymn.n)?"♥":"♡";
+
+  const lyricsElement = document.getElementById("readerLyrics");
+  if (lyricsElement) {
+    lyricsElement.style.fontSize=fontSize+"px";
+    lyricsElement.style.lineHeight=lineSpacing;
   }
 
-  if(audio.paused) {
-   audio.play().catch(() => notify("Playback could not start."));
+  showPage("reader");
+}
+
+function toggleFavorite(number) {
+  const id = typeof number==="object"?number.n:Number(number);
+
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item=>item!==id);
+    toast("Removed from favorites");
   } else {
-   audio.pause();
-  }
- };
-
- $("audio").onplay = () => {
-  $("playBtn").textContent = "Ⅱ";
-  document.body.classList.add("playing");
- };
-
- $("audio").onpause = () => {
-  $("playBtn").textContent = "▶";
-  document.body.classList.remove("playing");
- };
-
- $("audio").ontimeupdate = () => {
-  const a = $("audio");
-  if(!a.duration) return;
-  $("progress").value = a.currentTime/a.duration*100;
-  $("elapsed").textContent = formatTime(a.currentTime);
-  $("duration").textContent = formatTime(a.duration);
- };
-
- $("progress").oninput = e => {
-  if($("audio").duration) {
-   $("audio").currentTime = e.target.value/100*$("audio").duration;
-  }
- };
-
- $("repeatBtn").onclick = () => {
-  repeat = !repeat;
-  $("audio").loop = repeat;
-  $("repeatBtn").style.opacity = repeat ? "1" : ".5";
-  notify(repeat ? "Repeat enabled" : "Repeat disabled");
- };
-
- $("speed").onchange = e => $("audio").playbackRate = Number(e.target.value);
-
- $("importBtn").onclick = () => $("quickAudio").click();
-
- $("quickAudio").onchange = e => importAudio(e.target.files[0]);
- $("audioImport").onchange = e => importAudio(e.target.files[0]);
-
- $("scanImage").onchange = e => {
-  const file = e.target.files[0];
-  if(!file) return;
-
-  const preview = $("preview");
-  preview.innerHTML = "";
-
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(file);
-  img.style.cssText = "max-width:100%;max-height:260px;object-fit:contain;border-radius:10px";
-
-  preview.appendChild(img);
-  notify("Image loaded. OCR service can be connected here.");
- };
-
- $("saveHymn").onclick = () => {
-  const n = Number($("newNumber").value);
-  const t = $("newTitle").value.trim();
-  const c = $("newChorus").value.trim();
-  const l = $("newLyrics").value.trim();
-  const cat = Number($("newCategory").value);
-
-  if(!n || !t || !l) {
-   notify("Enter a title, number and lyrics.");
-   return;
+    favorites.push(id);
+    toast("Added to favorites");
   }
 
-  if(hymns.some(h => h.n === n)) {
-   notify("Hymn number already exists.");
-   return;
+  save();
+  renderFavorites();
+  renderList();
+
+  if (currentHymn===id) {
+    document.getElementById("readerFavorite").textContent =
+      favorites.includes(id)?"♥":"♡";
   }
+}
+
+function changeFont(amount) {
+  fontSize = Math.max(13,Math.min(34,fontSize+amount));
+  localStorage.setItem("mahlete_font",fontSize);
+
+  const lyrics = document.getElementById("readerLyrics");
+  if (lyrics) lyrics.style.fontSize=fontSize+"px";
+
+  const setting = document.getElementById("fontSetting");
+  if (setting) setting.value=String(fontSize);
+}
+
+function setFontSize(value) {
+  fontSize=Number(value);
+  localStorage.setItem("mahlete_font",fontSize);
+
+  const lyrics = document.getElementById("readerLyrics");
+  if (lyrics) lyrics.style.fontSize=fontSize+"px";
+}
+
+function setSpacing(value) {
+  lineSpacing=value;
+  localStorage.setItem("mahlete_spacing",value);
+
+  const lyrics = document.getElementById("readerLyrics");
+  if (lyrics) lyrics.style.lineHeight=value;
+}
+
+function toggleStage() {
+  document.querySelector("main").classList.toggle("stage-mode");
+}
+
+function playCurrentHymn() {
+  if (currentAudioURL) {
+    toggleAudio();
+  } else {
+    toast("Import an audio file to play this hymn.");
+  }
+}
+
+// ==================================================
+// ADD HYMN
+// ==================================================
+
+function addHymn() {
+  const title = document.getElementById("newTitle").value.trim();
+  const category = document.getElementById("newCategory").value;
+  const chorus = document.getElementById("newChorus").value.trim();
+  const lyrics = document.getElementById("newLyrics").value.trim();
+
+  if (!title) return alert("Please enter a hymn title.");
+  if (!chorus && !lyrics) return alert("Please enter a chorus or verses.");
+
+  const nextNumber = hymns.length ?
+    Math.max(...hymns.map(h=>Number(h.n)||0))+1 : 1;
 
   hymns.push({
-   n,cat,am:t,gez:t,en:t,chorus:c,lyrics:l
+    n:nextNumber,
+    cat:category,
+    am:title,
+    gez:title,
+    en:title,
+    chorus,
+    lyrics
   });
 
   save();
-  renderList();
+  renderAll();
 
-  $("newTitle").value = "";
-  $("newNumber").value = "";
-  $("newChorus").value = "";
-  $("newLyrics").value = "";
+  document.getElementById("newTitle").value="";
+  document.getElementById("newChorus").value="";
+  document.getElementById("newLyrics").value="";
 
-  notify("Hymn saved successfully.");
+  toast("Hymn saved successfully");
   showPage("library");
- };
-
- $("keepAwake").onchange = async e => {
-  try {
-   if(e.target.checked && navigator.wakeLock) {
-    wakeLock = await navigator.wakeLock.request("screen");
-    notify("Screen wake lock enabled.");
-   } else if(wakeLock) {
-    await wakeLock.release();
-    wakeLock = null;
-   }
-  } catch(err) {
-   notify("Screen wake lock unavailable.");
-  }
- };
-
- // Restore wake lock when the page becomes visible again.
- document.addEventListener("visibilitychange",async () => {
-  if(document.visibilityState === "visible" && $("keepAwake").checked && navigator.wakeLock) {
-   try { wakeLock = await navigator.wakeLock.request("screen"); }
-   catch(e) {}
-  }
- });
-
- // Waveform decoration.
- for(let i=0;i<25;i++) {
-  const span = document.createElement("span");
-  span.style.animationDelay = (i%5)*.1+"s";
-  $("wave").appendChild(span);
- }
 }
 
-setup();
-})();
+function previewImage(event) {
+  const file=event.target.files?.[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    return;
+  }
+
+  const preview=document.getElementById("imagePreview");
+  preview.src=URL.createObjectURL(file);
+  preview.style.display="block";
+}
+
+// ==================================================
+// AUDIO PLAYER
+// ==================================================
+
+const audio=document.getElementById("audioElement");
+
+function importAudio(event) {
+  const file=event.target.files?.[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("audio/")) {
+    alert("Please select an audio file.");
+    return;
+  }
+
+  if (currentAudioURL) URL.revokeObjectURL(currentAudioURL);
+
+  currentAudioURL=URL.createObjectURL(file);
+  audio.src=currentAudioURL;
+  document.getElementById("playerTitle").textContent=file.name;
+  document.getElementById("playerSub").textContent="Imported audio";
+  audio.play().then(()=>{
+    document.getElementById("playButton").textContent="Ⅱ";
+  }).catch(()=>{
+    toast("Audio loaded. Press play to start.");
+  });
+}
+
+function toggleAudio() {
+  if (!audio.src) {
+    toast("Import an MP3 file first.");
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(()=>toast("Unable to play this audio."));
+    document.getElementById("playButton").textContent="Ⅱ";
+  } else {
+    audio.pause();
+    document.getElementById("playButton").textContent="▶";
+  }
+}
+
+function toggleRepeat() {
+  repeatEnabled=!repeatEnabled;
+  audio.loop=repeatEnabled;
+  document.getElementById("repeatButton").style.color =
+    repeatEnabled?"var(--gold)":"var(--text)";
+}
+
+function changeSpeed(value) {
+  audio.playbackRate=Number(value);
+}
+
+function seekAudio(value) {
+  if (audio.duration) {
+    audio.currentTime=(Number(value)/100)*audio.duration;
+  }
+}
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const min=Math.floor(seconds/60);
+  const sec=Math.floor(seconds%60);
+  return min+":"+String(sec).padStart(2,"0");
+}
+
+audio.addEventListener("timeupdate",()=>{
+  const percent=audio.duration?(audio.currentTime/audio.duration)*100:0;
+  document.getElementById("audioSeek").value=percent;
+  document.getElementById("audioTime").textContent =
+    formatTime(audio.currentTime)+" / "+formatTime(audio.duration);
+});
+
+audio.addEventListener("ended",()=>{
+  document.getElementById("playButton").textContent="▶";
+});
+
+// ==================================================
+// SCREEN WAKE LOCK
+// ==================================================
+
+async function setWakeSetting(enabled) {
+  wakeEnabled=enabled;
+  localStorage.setItem("mahlete_wake",String(enabled));
+
+  if (!enabled) {
+    if (wakeLock) {
+      await wakeLock.release();
+      wakeLock=null;
+    }
+    toast("Keep awake disabled");
+    return;
+  }
+
+  await requestWakeLock();
+}
+
+async function requestWakeLock() {
+  if (!wakeEnabled || !("wakeLock" in navigator)) return;
+
+  try {
+    wakeLock=await navigator.wakeLock.request("screen");
+  } catch(error) {
+    console.warn("Wake lock unavailable",error);
+  }
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if (document.visibilityState==="visible" && wakeEnabled) {
+    requestWakeLock();
+  }
+});
+
+function setPreference(key,value) {
+  localStorage.setItem("mahlete_"+key,String(value));
+}
+
+// ==================================================
+// SHARED HYMN RECEIVING AND FORMATTING
+// ==================================================
+
+function cleanSharedText(value) {
+  return (value || "")
+    .replace(/\r\n?/g,"\n")
+    .replace(/\u0000/g,"")
+    .trim();
+}
+
+function parseSharedHymn(rawTitle,rawText) {
+  let title=cleanSharedText(rawTitle);
+  const text=cleanSharedText(rawText);
+  const lines=text.split("\n");
+
+  if (!title) {
+    const index=lines.findIndex(line=>line.trim());
+    if (index>=0) {
+      title=lines[index].replace(/^#+\s*/,"").trim();
+      lines.splice(index,1);
+    }
+  }
+
+  let chorus="";
+  const verseLines=[];
+  let section="verses";
+
+  for (const originalLine of lines) {
+    const line=originalLine.trim();
+
+    if (/^(አዝማች|የአዝማች|chorus|refrain)\s*[:：-]?\s*$/i.test(line)) {
+      section="chorus";
+      continue;
+    }
+
+    if (/^(ቁጥር|ዘማሬ|ግጥም|verse)\s*\d*\s*[:：.-]?\s*$/i.test(line)) {
+      section="verses";
+      continue;
+    }
+
+    const inlineChorus=line.match(
+      /^(?:አዝማች|የአዝማች|chorus|refrain)\s*[:：-]\s*(.*)$/i
+    );
+
+    if (inlineChorus) {
+      section="chorus";
+      if (inlineChorus[1]) {
+        chorus+=(chorus?"\n":"")+inlineChorus[1];
+      }
+      continue;
+    }
+
+    const inlineVerse=line.match(
+      /^(?:ቁጥር|verse)\s*\d+\s*[:：.-]\s*(.*)$/i
+    );
+
+    if (inlineVerse) {
+      section="verses";
+      if (inlineVerse[1]) verseLines.push(inlineVerse[1]);
+      continue;
+    }
+
+    if (section==="chorus") {
+      chorus+=(chorus?"\n":"")+originalLine;
+    } else {
+      verseLines.push(originalLine);
+    }
+  }
+
+  return {
+    title:title || "Shared Hymn",
+    chorus:chorus.trim(),
+    verses:verseLines.join("\n").trim()
+  };
+}
+
+function openSharedHymnModal(data) {
+  document.getElementById("sharedTitle").value=data.title;
+  document.getElementById("sharedChorus").value=data.chorus;
+  document.getElementById("sharedVerses").value=data.verses;
+
+  document.getElementById("sharedHymnModal").classList.remove("hide");
+  document.body.style.overflow="hidden";
+
+  setTimeout(()=>{
+    document.getElementById("sharedTitle").focus();
+  },100);
+}
+
+function closeSharedHymnModal() {
+  document.getElementById("sharedHymnModal").classList.add("hide");
+  document.body.style.overflow="";
+}
+
+function saveSharedHymn() {
+  const title=document.getElementById("sharedTitle").value.trim();
+  const chorus=document.getElementById("sharedChorus").value.trim();
+  const lyrics=document.getElementById("sharedVerses").value.trim();
+
+  if (!title) {
+    alert("Please enter a hymn title.");
+    document.getElementById("sharedTitle").focus();
+    return;
+  }
+
+  if (!chorus && !lyrics) {
+    alert("Please add a chorus or at least one verse.");
+    return;
+  }
+
+  const nextNumber=hymns.length ?
+    Math.max(...hymns.map(h=>Number(h.n)||0))+1 : 1;
+
+  hymns.push({
+    n:nextNumber,
+    cat:"Shared Hymns",
+    am:title,
+    gez:title,
+    en:title,
+    chorus,
+    lyrics
+  });
+
+  save();
+  renderAll();
+  closeSharedHymnModal();
+  toast("Hymn saved to your library");
+
+  showPage("library");
+}
+
+function checkIncomingSharedHymn() {
+  const params=new URLSearchParams(window.location.search);
+  const sharedTitle=params.get("title");
+  const sharedText=params.get("text");
+
+  if (sharedTitle===null && sharedText===null) return;
+
+  const parsed=parseSharedHymn(sharedTitle,sharedText);
+
+  // Remove share parameters so refresh does not reopen the modal.
+  const cleanUrl=new URL(window.location.href);
+  cleanUrl.searchParams.delete("title");
+  cleanUrl.searchParams.delete("text");
+
+  window.history.replaceState(
+    {},
+    document.title,
+    cleanUrl.pathname+cleanUrl.search+cleanUrl.hash
+  );
+
+  openSharedHymnModal(parsed);
+}
+
+// ==================================================
+// UTILITIES
+// ==================================================
+
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+// ==================================================
+// SERVICE WORKER REGISTRATION
+// ==================================================
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("/sw.js")
+      .catch(error=>{
+        console.error("Service worker registration failed:",error);
+      });
+  });
+}
+
+// ==================================================
+// INITIALIZE APP
+// ==================================================
+
+function initializeApp() {
+  const theme=localStorage.getItem("mahlete_theme");
+  setTheme(theme==="dark");
+
+  document.getElementById("darkSetting").checked=theme==="dark";
+  document.getElementById("wakeSetting").checked=wakeEnabled;
+  document.getElementById("chordSetting").checked=chordsEnabled;
+  document.getElementById("fontSetting").value=String(fontSize);
+  document.getElementById("spacingSetting").value=String(lineSpacing);
+
+  document.querySelectorAll(".lang-switch button").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.id==="lang-"+currentLanguage
+    );
+  });
+
+  renderAll();
+  checkIncomingSharedHymn();
+}
+
+if (document.readyState==="loading") {
+  document.addEventListener("DOMContentLoaded",initializeApp);
+} else {
+  initializeApp();
+}
 </script>
 </body>
 </html>
