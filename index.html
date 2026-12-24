@@ -1,1552 +1,1856 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171b2e">
-<meta name="description" content="ማኅሌተ ጽዮን — የኢትዮጵያ ካቶሊክ መዝሙራት">
-<title>ማኅሌተ ጽዮን | Ethiopian Catholic Hymns</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111b35">
+  <meta name="description" content="ማኅሌተ ጽዮን — የኢትዮጵያ መዝሙራት መዝገብ">
+  <title>ማኅሌተ ጽዮን | Mahlete Tsion</title>
+  <link rel="manifest" href="/manifest.json">
 
-<link rel="manifest" href="/manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --bg:#f7f3ea;
-  --surface:#fffdf8;
-  --surface-2:#eee8dc;
-  --text:#25251f;
-  --muted:#777367;
-  --gold:#b58a3a;
-  --gold-light:#e2c47d;
-  --navy:#171b2e;
-  --border:rgba(80,67,42,.14);
-  --shadow:0 12px 35px rgba(45,37,20,.08);
-  --radius:18px;
-}
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --surface: #fffdf8;
+      --surface2: #eee8dc;
+      --text: #242b3d;
+      --muted: #7b7c83;
+      --gold: #b58a43;
+      --gold2: #d7b66e;
+      --navy: #17213d;
+      --border: rgba(37, 43, 61, .10);
+      --shadow: 0 12px 35px rgba(32, 35, 47, .08);
+      --danger: #b84c4c;
+      --success: #347c5a;
+      --radius: 20px;
+    }
 
-body.dark {
-  --bg:#101321;
-  --surface:#191e32;
-  --surface-2:#252b42;
-  --text:#f5f0e5;
-  --muted:#b1b2c0;
-  --gold:#e0bd6c;
-  --gold-light:#f0d99b;
-  --navy:#0b0e1b;
-  --border:rgba(255,255,255,.1);
-  --shadow:0 12px 35px rgba(0,0,0,.25);
-}
+    body.dark {
+      --bg: #0c1222;
+      --surface: #151e33;
+      --surface2: #202b43;
+      --text: #f4f0e7;
+      --muted: #a3a9b8;
+      --gold: #d5ad61;
+      --gold2: #ebce8b;
+      --navy: #0b1429;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 35px rgba(0,0,0,.22);
+    }
 
-* { box-sizing:border-box; }
+    * { box-sizing: border-box; }
 
-body {
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--text);
-  font-family:"DM Sans","Noto Sans Ethiopic",sans-serif;
-}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans Ethiopic", "DM Sans", sans-serif;
+      transition: background .2s, color .2s;
+      padding-bottom: 112px;
+    }
 
-button,input,textarea,select { font:inherit; }
-button { cursor:pointer; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
 
-.app {
-  width:min(1100px,100%);
-  margin:auto;
-  padding:0 18px 100px;
-}
+    .app { max-width: 1120px; margin: auto; padding: 0 18px; }
 
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:22px 0;
-}
+    header {
+      padding: 25px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-.brand { display:flex; align-items:center; gap:12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
-.brand-icon {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  background:var(--navy);
-  color:var(--gold-light);
-  font-size:25px;
-}
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 24px;
+      background: linear-gradient(145deg, #d9b86f, #97702f);
+      box-shadow: 0 8px 20px rgba(181,138,67,.25);
+    }
 
-.brand h1 {
-  margin:0;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:19px;
-}
+    .brand h1 { font-size: 19px; margin: 0; font-weight: 800; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
 
-.brand small {
-  display:block;
-  margin-top:3px;
-  color:var(--muted);
-  font-size:11px;
-}
+    .header-actions { display: flex; gap: 8px; }
 
-.header-actions { display:flex; gap:8px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      background: var(--surface);
+    }
 
-.icon-btn,.btn {
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--surface);
-  color:var(--text);
-  padding:10px 13px;
-}
+    .hero {
+      background: linear-gradient(120deg, #17213d, #273653);
+      border-radius: 26px;
+      padding: 27px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
 
-.btn-primary {
-  background:var(--gold);
-  border-color:var(--gold);
-  color:#17130b;
-  font-weight:700;
-}
+    .hero:after {
+      content: "✦";
+      position: absolute;
+      right: 24px;
+      top: -25px;
+      color: rgba(215,182,110,.17);
+      font-size: 145px;
+    }
 
-.hero {
-  position:relative;
-  overflow:hidden;
-  padding:30px;
-  border-radius:25px;
-  color:#f9f1df;
-  background:
-    radial-gradient(circle at 85% 10%,rgba(218,181,103,.22),transparent 30%),
-    linear-gradient(135deg,#171b2e,#252c47);
-  box-shadow:var(--shadow);
-}
+    .hero .eyebrow {
+      color: #e4c987;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
 
-.hero h2 {
-  max-width:650px;
-  margin:12px 0;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:clamp(25px,5vw,38px);
-  line-height:1.5;
-}
+    .hero h2 { margin: 12px 0 8px; font-size: 25px; }
+    .hero p { margin: 0; color: #d6dbe5; font-size: 13px; line-height: 1.8; }
 
-.hero p { color:#d6d5d0; line-height:1.8; }
-.eyebrow { color:var(--gold-light); font-size:12px; letter-spacing:2px; }
+    .hero-stats {
+      display: flex;
+      gap: 26px;
+      margin-top: 22px;
+    }
 
-.section { margin-top:28px; }
+    .hero-stats strong { display: block; font-size: 21px; color: #e6c77f; }
+    .hero-stats span { font-size: 10px; color: #d4d8e0; }
 
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:14px;
-}
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 27px 0 14px;
+    }
 
-.section-heading h2 {
-  margin:0;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:19px;
-}
+    .section-head h2 { margin: 0; font-size: 17px; }
+    .section-head small { color: var(--muted); }
 
-.muted { color:var(--muted); }
+    .search-wrap { margin: 20px 0 14px; position: relative; }
 
-.search-box { display:flex; gap:10px; margin-top:22px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 15px 17px 15px 45px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+      color: var(--text);
+      outline: none;
+    }
 
-.search-box input,.field {
-  width:100%;
-  min-width:0;
-  padding:13px 15px;
-  border:1px solid var(--border);
-  border-radius:13px;
-  outline:none;
-  background:var(--surface);
-  color:var(--text);
-}
+    .search-wrap span {
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      color: var(--muted);
+    }
 
-.search-box input:focus,.field:focus { border-color:var(--gold); }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:14px;
-}
+    .chip {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+    }
 
-.card {
-  padding:17px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--surface);
-  box-shadow:var(--shadow);
-}
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
 
-.hymn-card { cursor:pointer; transition:transform .2s; }
-.hymn-card:hover { transform:translateY(-3px); }
+    .hymn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
 
-.hymn-number { color:var(--gold); font-size:12px; font-weight:700; }
+    .hymn-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.025);
+      min-width: 0;
+    }
 
-.hymn-card h3 {
-  margin:10px 0;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:17px;
-  line-height:1.6;
-}
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
-.hymn-card p { color:var(--muted); font-size:13px; line-height:1.6; }
+    .hymn-number {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
 
-.chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .favorite-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+      padding: 0;
+    }
 
-.chip {
-  padding:9px 14px;
-  border:1px solid var(--border);
-  border-radius:30px;
-  background:var(--surface);
-  color:var(--text);
-}
+    .favorite-btn.on { color: #c65b63; }
 
-.chip.active {
-  background:var(--navy);
-  color:var(--gold-light);
-  border-color:var(--navy);
-}
+    .hymn-card h3 {
+      font-size: 15px;
+      margin: 12px 0 7px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
 
-.bottom-nav {
-  position:fixed;
-  z-index:20;
-  bottom:0;
-  left:0;
-  right:0;
-  display:flex;
-  justify-content:center;
-  padding:10px;
-  background:var(--surface);
-  border-top:1px solid var(--border);
-  backdrop-filter:blur(12px);
-}
+    .hymn-card .preview {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      min-height: 39px;
+      margin: 0 0 13px;
+    }
 
-.nav-inner {
-  width:min(650px,100%);
-  display:flex;
-  justify-content:space-around;
-  gap:5px;
-}
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 12px;
+    }
 
-.nav-item {
-  flex:1;
-  padding:8px 5px;
-  border:0;
-  border-radius:12px;
-  background:transparent;
-  color:var(--muted);
-  font-size:11px;
-}
+    .card-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
-.nav-item span { display:block; margin-bottom:4px; font-size:20px; }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
-.nav-item.active { background:var(--surface-2); color:var(--gold); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-soft { background: var(--surface2); color: var(--text); }
+    .btn-song { background: rgba(181,138,67,.14); color: var(--gold); }
+    .btn-danger { background: rgba(184,76,76,.12); color: var(--danger); }
 
-.page { display:none; }
-.page.active { display:block; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-.reader { max-width:760px; margin:20px auto; }
+    .page { display: none; }
+    .page.active { display: block; }
 
-.reader-top {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
 
-.reader-title {
-  margin:24px 0;
-  text-align:center;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:27px;
-  line-height:1.7;
-}
+    .panel h2 { font-size: 18px; margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 12px; line-height: 1.8; }
 
-.chorus {
-  padding:20px;
-  margin:20px 0;
-  border-left:4px solid var(--gold);
-  border-radius:12px;
-  background:var(--surface-2);
-  text-align:center;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  line-height:2;
-  white-space:pre-wrap;
-}
+    .magic-panel {
+      border: 1px solid rgba(181,138,67,.35);
+      background: linear-gradient(145deg, var(--surface), var(--surface2));
+    }
 
-.verse {
-  margin:18px 0;
-  text-align:center;
-  font-family:"Noto Sans Ethiopic",sans-serif;
-  font-size:var(--reader-size,19px);
-  line-height:var(--reader-line,2);
-  white-space:pre-wrap;
-}
+    .magic-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
 
-.reader-controls {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:15px 0;
-}
+    .magic-box {
+      width: 100%;
+      min-height: 280px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      outline: none;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 13px;
+    }
 
-.audio-panel {
-  padding:18px;
-  border-radius:16px;
-  background:var(--surface-2);
-}
+    .magic-box:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(181,138,67,.12);
+    }
 
-audio { width:100%; }
+    .magic-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 13px;
+    }
 
-.form-group { margin:15px 0; }
+    .magic-footer .btn { padding: 14px 18px; font-size: 12px; }
 
-.form-group label {
-  display:block;
-  margin-bottom:7px;
-  color:var(--muted);
-  font-size:13px;
-}
+    .format-help {
+      background: var(--surface);
+      padding: 13px;
+      border-radius: 14px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.9;
+    }
 
-textarea.field { min-height:110px; resize:vertical; }
+    .import-zone {
+      border: 1px dashed var(--gold);
+      border-radius: 17px;
+      padding: 19px;
+      text-align: center;
+      background: rgba(181,138,67,.055);
+      margin-top: 15px;
+    }
 
-.form-hint {
-  margin:7px 0 0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
+    .import-zone .big-icon { font-size: 28px; }
+    .import-zone h3 { font-size: 14px; margin: 7px 0; }
 
-.auto-format-button {
-  width:100%;
-  margin:10px 0;
-  padding:13px;
-  border:1px solid var(--gold);
-  border-radius:13px;
-  background:linear-gradient(135deg,#f5e6bd,#dfbd71);
-  color:#282013;
-  font-weight:700;
-}
+    .reader {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 25px 19px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-top: 17px;
+    }
 
-.auto-format-button:hover { filter:brightness(1.04); }
+    .reader-title { text-align: center; }
+    .reader-title small { color: var(--gold); font-weight: 800; }
+    .reader-title h2 { font-size: 22px; line-height: 1.7; }
 
-.toast {
-  position:fixed;
-  z-index:100;
-  bottom:85px;
-  left:50%;
-  width:max-content;
-  max-width:calc(100% - 30px);
-  padding:13px 18px;
-  border-radius:13px;
-  background:#b58a3a;
-  color:#17130b;
-  font-weight:700;
-  box-shadow:var(--shadow);
-  transform:translate(-50%,20px);
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-  text-align:center;
-}
+    .reader-content {
+      line-height: 2.2;
+      font-size: 17px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
-.toast.show { transform:translate(-50%,0); opacity:1; }
+    .chorus {
+      border-left: 3px solid var(--gold);
+      padding: 12px 15px;
+      margin: 20px 0;
+      border-radius: 0 12px 12px 0;
+      background: rgba(181,138,67,.09);
+      line-height: 2;
+    }
 
-.clipboard-banner {
-  display:none;
-  margin:15px 0;
-  padding:15px;
-  border:1px solid var(--gold);
-  border-radius:15px;
-  background:var(--surface);
-  box-shadow:var(--shadow);
-}
+    .verse { margin: 17px 0; }
+    .verse strong { color: var(--gold); }
 
-.clipboard-banner.show { display:block; }
+    .reader-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 17px 0;
+    }
 
-.settings-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:15px 0;
-  border-bottom:1px solid var(--border);
-}
+    .bottom-nav {
+      position: fixed;
+      z-index: 20;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
 
-.empty {
-  padding:30px;
-  color:var(--muted);
-  text-align:center;
-  border:1px dashed var(--border);
-  border-radius:15px;
-}
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 10px;
+      min-width: 65px;
+    }
 
-.hidden { display:none!important; }
+    .nav-btn span { display: block; font-size: 19px; margin-bottom: 3px; }
+    .nav-btn.active { color: var(--gold); background: rgba(181,138,67,.10); }
 
-@media(max-width:600px) {
-  .app { padding-left:13px; padding-right:13px; }
-  .hero { padding:23px; }
-  .brand h1 { font-size:16px; }
-  .reader-title { font-size:23px; }
-}
-</style>
+    .luxury-player {
+      position: fixed;
+      z-index: 19;
+      bottom: 66px;
+      left: 12px;
+      right: 12px;
+      max-width: 1096px;
+      margin: auto;
+      padding: 10px 13px;
+      border-radius: 17px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.20);
+    }
+
+    .player-art {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #d9b86f, #97702f);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .player-info { min-width: 0; flex: 1; }
+    .player-info strong {
+      display: block;
+      font-size: 11px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .player-info small { color: #c2c9d5; font-size: 9px; }
+    .player-controls { display: flex; gap: 5px; align-items: center; }
+
+    .player-controls button {
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 18px;
+      padding: 5px;
+    }
+
+    .player-controls .add-song-player {
+      background: rgba(215,182,110,.18);
+      color: #f0d28e;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      bottom: 140px;
+      left: 50%;
+      transform: translateX(-50%) translateY(15px);
+      background: #17213d;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      max-width: calc(100% - 30px);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      grid-column: 1/-1;
+    }
+
+    .empty span { font-size: 34px; display: block; margin-bottom: 9px; }
+
+    .hidden-input { display: none; }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .settings-row:last-child { border-bottom: 0; }
+
+    .stage-mode .reader {
+      position: fixed;
+      z-index: 30;
+      inset: 10px;
+      margin: 0;
+      overflow-y: auto;
+      background: var(--surface);
+    }
+
+    .stage-mode .bottom-nav,
+    .stage-mode .luxury-player { display: none; }
+
+    @media (max-width: 650px) {
+      .hymn-grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+      .hero h2 { font-size: 21px; }
+      .brand h1 { font-size: 16px; }
+      .luxury-player { bottom: 67px; }
+      .nav-btn { min-width: 0; padding: 7px 10px; }
+      .player-controls .add-song-player { font-size: 9px; padding: 8px 6px; }
+    }
+
+    @media (min-width: 800px) {
+      .hymn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 
 <body>
-<div class="app">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✝</div>
+        <div>
+          <h1>ማኅሌተ ጽዮን</h1>
+          <p>MAHLETE TSION · ETHIOPIAN HYMNS</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">☼</button>
+      </div>
+    </header>
 
-<header>
-  <div class="brand">
-    <div class="brand-icon">✝</div>
-    <div>
-      <h1>ማኅሌተ ጽዮን</h1>
-      <small>ETHIOPIAN CATHOLIC HYMNS</small>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="icon-btn" id="languageButton">አማ</button>
-    <button class="icon-btn" id="themeButton">☾</button>
-  </div>
-</header>
+    <main>
+      <!-- HOME -->
+      <section id="homePage" class="page active">
+        <div class="hero">
+          <div class="eyebrow">✦ የመንፈሳዊ መዝሙራት ስብስብ ✦</div>
+          <h2>በመዝሙር እና በምስጋና<br>ልባችንን እናንሳ</h2>
+          <p>የተቀደሱ መዝሙራትን ያንብቡ፣ ያዳምጡ፣ ያስቀምጡ።</p>
+          <div class="hero-stats">
+            <div><strong id="totalCount">0</strong><span>መዝሙራት</span></div>
+            <div><strong id="favoriteCount">0</strong><span>የተወደዱ</span></div>
+            <div><strong id="audioCount">0</strong><span>ዜማዎች</span></div>
+          </div>
+        </div>
 
-<div id="clipboardBanner" class="clipboard-banner">
-  <p>📋 የተቀዳ መዝሙር ተገኝቷል — በራሱ ፎርማት ይግባ?</p>
-  <button class="btn btn-primary" id="importClipboardButton">
-    አስገባ (Auto-Format &amp; Save)
-  </button>
-  <button class="btn" id="dismissClipboardButton">ዝጋ</button>
-</div>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="መዝሙር ይፈልጉ..." oninput="renderHymns()">
+        </div>
 
-<main>
+        <div class="categories" id="categoryList">
+          <button class="chip active" onclick="setCategory('ሁሉም',this)">ሁሉም</button>
+          <button class="chip" onclick="setCategory('ምስጋና',this)">ምስጋና</button>
+          <button class="chip" onclick="setCategory('የእመቤታችን',this)">የእመቤታችን</button>
+          <button class="chip" onclick="setCategory('ቅዱሳን',this)">ቅዱሳን</button>
+          <button class="chip" onclick="setCategory('ጾም',this)">ጾም</button>
+          <button class="chip" onclick="setCategory('ሌሎች',this)">ሌሎች</button>
+        </div>
 
-<section id="homePage" class="page active">
-  <div class="hero">
-    <div class="eyebrow">✦ FAITH · PRAYER · PRAISE ✦</div>
-    <h2>በመዝሙር እና በጸሎት እግዚአብሔርን እናመስግን</h2>
-    <p>የኢትዮጵያ ካቶሊክ መዝሙራት ስብስብ። ያንብቡ፣ ያዳምጡ፣ ያስቀምጡ።</p>
-    <button class="btn btn-primary" onclick="showPage('library')">መዝሙራትን ይመልከቱ →</button>
-  </div>
+        <div class="section-head">
+          <h2>የመዝሙራት ስብስብ</h2>
+          <small id="resultCount"></small>
+        </div>
+        <div class="hymn-grid" id="hymnGrid"></div>
+      </section>
 
-  <div class="search-box">
-    <input id="homeSearch" placeholder="መዝሙር ይፈልጉ...">
-    <button class="btn btn-primary" onclick="searchFromHome()">ፈልግ</button>
-  </div>
+      <!-- MAGIC ADD -->
+      <section id="addPage" class="page">
+        <div class="section-head">
+          <h2>✨ በአንዴ መዝሙር ማስገቢያ</h2>
+        </div>
 
-  <div class="section">
-    <div class="section-heading">
-      <h2>የዕለቱ መዝሙር</h2>
-      <span class="muted">DAILY HYMN</span>
-    </div>
-    <div id="dailyHymn"></div>
-  </div>
+        <div class="panel magic-panel">
+          <div class="magic-label">✨ መዝሙር እዚህ ይለጥፉ (Magic Paste)</div>
+          <p class="muted">
+            ከTelegram፣ WhatsApp፣ WikiMezmur ወይም ከማንኛውም ቦታ የተቀዱትን
+            መዝሙሮች እዚህ ይለጥፉ። አንድ መዝሙርም ሆነ 10+ መዝሙሮችን
+            በአንድ ጊዜ ማስገባት ይችላሉ።
+          </p>
 
-  <div class="section">
-    <div class="section-heading">
-      <h2>የቅርብ ጊዜ መዝሙራት</h2>
-      <button class="btn" onclick="showPage('library')">ሁሉንም →</button>
-    </div>
-    <div id="recentHymns" class="grid"></div>
-  </div>
-</section>
-
-<section id="libraryPage" class="page">
-  <div class="section-heading">
-    <h2>የመዝሙር ቤተ መዛግብት</h2>
-    <button class="btn btn-primary" onclick="showPage('add')">＋ አዲስ</button>
-  </div>
-  <input class="field" id="librarySearch"
-    placeholder="በርዕስ፣ በቁጥር ወይም በግጥም ፈልግ..."
-    oninput="renderLibrary()">
-  <div class="section"><div class="chips" id="categoryFilters"></div></div>
-  <div class="section"><div id="libraryList" class="grid"></div></div>
-</section>
-
-<section id="favoritesPage" class="page">
-  <div class="section-heading"><h2>የምወዳቸው መዝሙራት</h2></div>
-  <div id="favoritesList" class="grid"></div>
-</section>
-
-<section id="addPage" class="page">
-  <div class="section-heading">
-    <h2>አዲስ መዝሙር ያስገቡ</h2>
-    <span class="muted">ADD HYMN</span>
-  </div>
-
-  <div class="card">
-    <div class="form-group">
-      <label for="newNumber">የመዝሙር ቁጥር / Hymn Number</label>
-      <input class="field" id="newNumber" readonly>
-      <p class="form-hint">ቁጥሩ በራሱ ይመደባል።</p>
-    </div>
-
-    <div class="form-group">
-      <label for="newTitle">ርዕስ / Title</label>
-      <input class="field" id="newTitle" placeholder="የመዝሙሩ ርዕስ">
-    </div>
-
-    <div class="form-group">
-      <label for="newCategory">ምድብ / Category</label>
-      <select class="field" id="newCategory">
-        <option value="ምስጋና">ምስጋና</option>
-        <option value="ጸሎት">ጸሎት</option>
-        <option value="ቅዳሴ">ቅዳሴ</option>
-        <option value="ማርያም">ማርያም</option>
-        <option value="በዓላት">በዓላት</option>
-        <option value="ሌላ">ሌላ</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="newChorus">Chorus / አዝማች</label>
-      <textarea class="field" id="newChorus"
-        placeholder="አዝማቹ እዚህ ይገባል..."></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="newVerses">Stanzas / ግጥም</label>
-      <textarea class="field" id="newVerses" rows="10"
-        placeholder="ሙሉ የመዝሙሩን ጽሑፍ እዚህ ይለጥፉ...
+          <textarea
+            id="magicPasteBox"
+            class="magic-box"
+            placeholder="✨ መዝሙር እዚህ ይለጥፉ...
 
 ምሳሌ፦
-የመዝሙሩ ርዕስ
+
+የመጀመሪያ መዝሙር ርዕስ
+
 አዝማች
-የአዝማቹ ግጥም
+የአዝማቹ ግጥም እዚህ...
 
-1) የመጀመሪያው ቤት
-2) ሁለተኛው ቤት"></textarea>
+1) የመጀመሪያ ቤት...
+2) የሁለተኛ ቤት...
 
-      <p class="form-hint">
-        ሙሉ መዝሙሩን እዚህ ይለጥፉ። ርዕሱ፣ አዝማቹ እና ቤቶቹ በራሳቸው ይለያያሉ።
-      </p>
+==========
 
-      <button type="button" class="auto-format-button" id="autoFormatButton">
-        ✨ Auto-Format Pasted Text / በራሱ አስተካክል
-      </button>
-    </div>
+የሁለተኛ መዝሙር ርዕስ
 
-    <div class="form-group">
-      <label for="newAudio">የድምፅ ፋይል / Audio (MP3)</label>
-      <input class="field" type="file" id="newAudio" accept="audio/*">
-    </div>
+አዝማች
+የአዝማቹ ግጥም...
 
-    <button class="btn btn-primary" id="saveHymnButton" style="width:100%">
-      መዝሙሩን አስቀምጥ / Save Hymn
-    </button>
+1) የመጀመሪያ ቤት..."
+          ></textarea>
+
+          <div class="magic-footer">
+            <span class="muted" id="pasteCharCount">0 ቁምፊዎች</span>
+            <button class="btn btn-gold" onclick="magicPasteAndSave()">
+              ⚡ በራሱ አስተካክሎ አስቀምጥ (Auto-Format &amp; Save)
+            </button>
+          </div>
+
+          <div class="format-help">
+            <strong>የሚደገፉ ቅርጸቶች</strong><br>
+            • የመዝሙሩ የመጀመሪያ መስመር እንደ ርዕስ ይወሰዳል።<br>
+            • አዝማች፣ አዝማች፦ እና የተመሳሳይ ምልክቶች ይለያሉ።<br>
+            • 1)፣ 1.፣ 1፣ 2) ወዘተ የተሰየሙ ቤቶች ይለያሉ።<br>
+            • መዝሙሮችን በ========== ወይም በግልጽ የመለያ መስመር መለየት ይመከራል።
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>🎵 የዜማ ማስገቢያ</h2>
+          <p class="muted">
+            ብዙ MP3፣ M4A፣ OGG ወይም WAV ፋይሎችን በአንድ ጊዜ ይምረጡ።
+            የፋይሉ ስም ከመዝሙሩ ርዕስ ወይም ቁጥር ጋር ከተዛመደ በራሱ ያገናኛል።
+          </p>
+          <div class="import-zone">
+            <div class="big-icon">🎼</div>
+            <h3>ብዙ የዜማ ፋይሎችን ይምረጡ</h3>
+            <p class="muted">የፋይል ስሞችን ከመዝሙር ርዕሶች ጋር ያዛምዳል።</p>
+            <button class="btn btn-primary" onclick="document.getElementById('bulkAudioInput').click()">
+              🎵 የዜማ ፋይሎችን ምረጥ
+            </button>
+            <input id="bulkAudioInput" class="hidden-input" type="file" accept="audio/*" multiple onchange="bulkAudioImport(this.files);this.value=''">
+          </div>
+          <div id="bulkImportResult" class="muted" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- FAVORITES -->
+      <section id="favoritesPage" class="page">
+        <div class="section-head"><h2>♥ የተወደዱ መዝሙራት</h2></div>
+        <div class="hymn-grid" id="favoritesGrid"></div>
+      </section>
+
+      <!-- READER -->
+      <section id="readerPage" class="page">
+        <div class="reader" id="readerContent"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settingsPage" class="page">
+        <div class="section-head"><h2>⚙ ቅንብሮች</h2></div>
+        <div class="panel">
+          <div class="settings-row">
+            <span>የጽሑፍ መጠን</span>
+            <div>
+              <button class="btn btn-soft" onclick="changeFont(-1)">A−</button>
+              <button class="btn btn-soft" onclick="changeFont(1)">A+</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span>የጨለማ ገጽታ</span>
+            <button class="btn btn-soft" onclick="toggleTheme()">☼ ቀይር</button>
+          </div>
+          <div class="settings-row">
+            <span>የዜማ ማከማቻ</span>
+            <strong id="storageStatus">IndexedDB</strong>
+          </div>
+          <div class="settings-row">
+            <span>የመዝሙር ብዛት</span>
+            <strong id="settingsHymnCount">0</strong>
+          </div>
+          <div class="settings-row">
+            <span>የዜማ ብዛት</span>
+            <strong id="settingsAudioCount">0</strong>
+          </div>
+          <div class="settings-row">
+            <span>የመዝሙር መዝገብ ማውጣት</span>
+            <button class="btn btn-soft" onclick="exportHymns()">⬇ Export</button>
+          </div>
+          <div class="settings-row">
+            <span>የመዝሙር መዝገብ መመለስ</span>
+            <button class="btn btn-soft" onclick="document.getElementById('restoreInput').click()">⬆ Import</button>
+            <input id="restoreInput" class="hidden-input" type="file" accept="application/json" onchange="importHymns(this.files[0]);this.value=''">
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-</section>
 
-<section id="settingsPage" class="page">
-  <div class="section-heading"><h2>ቅንብሮች</h2></div>
-  <div class="card">
-    <div class="settings-row">
-      <span>ጨለማ ገጽታ</span>
-      <button class="btn" onclick="toggleTheme()">ቀይር</button>
+  <!-- BOTTOM PLAYER -->
+  <div class="luxury-player">
+    <div class="player-art">♫</div>
+    <div class="player-info">
+      <strong id="playerTitle">ማኅሌተ ጽዮን</strong>
+      <small id="playerSubtitle">ዜማ ለማዳመጥ መዝሙር ይምረጡ</small>
     </div>
-    <div class="settings-row">
-      <span>ቋንቋ / Language</span>
-      <button class="btn" onclick="toggleLanguage()">አማ / EN</button>
-    </div>
-    <div class="settings-row">
-      <span>የጽሑፍ መጠን</span>
-      <div>
-        <button class="btn" onclick="changeFont(-1)">A−</button>
-        <button class="btn" onclick="changeFont(1)">A+</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span>የተቀዳ ጽሑፍ መፈተሽ</span>
-      <button class="btn" onclick="checkClipboard(true)">📋 Check clipboard</button>
-    </div>
-    <div class="settings-row">
-      <span>የተቀመጡ መዝሙራት</span>
-      <strong id="hymnCount">0</strong>
+    <div class="player-controls">
+      <button id="playerPlay" onclick="togglePlayback()" aria-label="Play or pause">▶</button>
+      <button class="add-song-player" onclick="addSongToCurrent()">🎵 ዜማ አስገባ</button>
     </div>
   </div>
-</section>
 
-<section id="readerPage" class="page">
-  <div class="reader">
-    <div class="reader-top">
-      <button class="btn" onclick="goBack()">← ተመለስ</button>
-      <div>
-        <button class="btn" id="favoriteButton" onclick="toggleFavorite()">♡ ተወዳጅ</button>
-        <button class="btn" onclick="shareCurrentHymn()">↗ Share</button>
-      </div>
-    </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="homePage" onclick="showPage('homePage',this)"><span>⌂</span>ቤት</button>
+    <button class="nav-btn" data-page="addPage" onclick="showPage('addPage',this)"><span>✚</span>ማስገቢያ</button>
+    <button class="nav-btn" data-page="favoritesPage" onclick="showPage('favoritesPage',this)"><span>♡</span>የተወደዱ</button>
+    <button class="nav-btn" data-page="settingsPage" onclick="showPage('settingsPage',this)"><span>⚙</span>ቅንብሮች</button>
+  </nav>
 
-    <div class="reader-controls">
-      <button class="btn" onclick="changeFont(-1)">A−</button>
-      <button class="btn" onclick="changeFont(1)">A+</button>
-      <button class="btn" onclick="toggleStage()">⛶ Stage</button>
-    </div>
+  <div id="toast" class="toast"></div>
 
-    <div id="readerContent"></div>
+  <!-- Per-hymn audio picker -->
+  <input id="singleAudioInput" class="hidden-input" type="file" accept="audio/*">
 
-    <div class="section audio-panel">
-      <h3>♫ የድምፅ ማጫወቻ</h3>
-      <input type="file" id="readerAudioInput" accept="audio/*" class="field">
-      <audio id="audioPlayer" controls></audio>
-    </div>
-  </div>
-</section>
-
-</main>
-</div>
-
-<nav class="bottom-nav">
-  <div class="nav-inner">
-    <button class="nav-item active" data-page="home" onclick="showPage('home')"><span>⌂</span>መነሻ</button>
-    <button class="nav-item" data-page="library" onclick="showPage('library')"><span>♫</span>መዝሙራት</button>
-    <button class="nav-item" data-page="favorites" onclick="showPage('favorites')"><span>♡</span>ተወዳጅ</button>
-    <button class="nav-item" data-page="add" onclick="showPage('add')"><span>＋</span>አስገባ</button>
-    <button class="nav-item" data-page="settings" onclick="showPage('settings')"><span>⚙</span>ቅንብር</button>
-  </div>
-</nav>
-
-<div id="toast" class="toast"></div>
+  <!-- Audio element -->
+  <audio id="audioElement" preload="metadata"></audio>
 
 <script>
-"use strict";
+/* ============================================================
+   MAHLETE TSION
+   Hymn records: localStorage
+   Audio files: IndexedDB
+   ============================================================ */
 
-const STORAGE_KEY = "mahlete_tsion_hymns_v2";
+const HYMNS_KEY = "mahlete_tsion_hymns_v2";
 const SETTINGS_KEY = "mahlete_tsion_settings_v2";
+const DB_NAME = "mahlete_tsion_audio_db";
+const DB_VERSION = 1;
+const AUDIO_STORE = "audioFiles";
 
 let hymns = [];
+let activeCategory = "ሁሉም";
 let currentHymnId = null;
-let currentPage = "home";
-let previousPage = "home";
-let currentCategory = "ሁሉም";
-let readerFontSize = 19;
-let pendingClipboardText = "";
-let language = "am";
+let pendingAudioHymnId = null;
+let fontSize = 17;
+let audioDb = null;
 
-const sampleHymns = [
+const audioElement = document.getElementById("audioElement");
+
+const starterHymns = [
   {
-    id:"sample-001",
-    number:"001",
-    title:"እግዚአብሔርን አመስግኑ",
-    category:"ምስጋና",
-    chorus:"እግዚአብሔርን አመስግኑ፣ ስሙንም አክብሩ።",
-    verses:[
-      "በሕይወታችን ሁሉ እናመስግነው፣ በፍቅሩ እንኑር።",
-      "በቸርነቱ ይመራናል፣ በምሕረቱ ይጠብቀናል።"
+    id: "sample-001",
+    number: "001",
+    title: "የምስጋና መዝሙር",
+    category: "ምስጋና",
+    chorus: "እግዚአብሔርን ሁልጊዜ እናመስግን።",
+    verses: [
+      "በሕይወታችን ሁሉ ስሙን እናክብር።",
+      "በፍቅሩ ይመራን በምሕረቱ ይጠብቀን።"
     ],
-    favorite:false
+    favorite: false,
+    audioId: null,
+    createdAt: Date.now()
   },
   {
-    id:"sample-002",
-    number:"002",
-    title:"እመቤታችን ማርያም",
-    category:"ማርያም",
-    chorus:"እመቤታችን ማርያም፣ በጸሎትሽ አስታውሺን።",
-    verses:[
-      "የሰላም እናት ሆይ፣ ወደ ልጅሽ ምራን።",
-      "በፍቅርሽ ጠብቂን፣ በእምነት አጽኚን።"
+    id: "sample-002",
+    number: "002",
+    title: "የእመቤታችን ምስጋና",
+    category: "የእመቤታችን",
+    chorus: "ሰላም ለኪ ማርያም የምሕረት እናት።",
+    verses: [
+      "በቅድስናሽ ዓለምን አበራሽ።",
+      "በጸሎትሽ ሁልጊዜ አስታውሺን።"
     ],
-    favorite:false
+    favorite: false,
+    audioId: null,
+    createdAt: Date.now()
   },
   {
-    id:"sample-003",
-    number:"003",
-    title:"የሰላም ጌታ",
-    category:"ጸሎት",
-    chorus:"ጌታ ሆይ፣ ሰላምህን ስጠን።",
-    verses:[
-      "በልባችን ሰላምን አኑር፣ በመካከላችን ፍቅርን አብዛ።",
-      "በመንገዳችን ሁሉ ምራን፣ ከክፉ ነገር ጠብቀን።"
+    id: "sample-003",
+    number: "003",
+    title: "የቅዱሳን መዝሙር",
+    category: "ቅዱሳን",
+    chorus: "ቅዱሳን ሆይ በጸሎታችሁ አስታውሱን።",
+    verses: [
+      "በእምነት መንገድ የተጓዛችሁ።",
+      "የጌታን ቃል በሕይወት የጠበቃችሁ።"
     ],
-    favorite:false
+    favorite: false,
+    audioId: null,
+    createdAt: Date.now()
   }
 ];
 
-function loadApp() {
+function loadHymns() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    hymns = Array.isArray(saved) ? saved : [...sampleHymns];
-  } catch {
-    hymns = [...sampleHymns];
+    const stored = localStorage.getItem(HYMNS_KEY);
+    hymns = stored ? JSON.parse(stored) : structuredClone(starterHymns);
+    if (!Array.isArray(hymns)) hymns = structuredClone(starterHymns);
+  } catch (error) {
+    console.error("Could not load hymn library", error);
+    hymns = structuredClone(starterHymns);
   }
-
-  try {
-    const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-    if (settings.theme === "dark") document.body.classList.add("dark");
-    if (settings.language) language = settings.language;
-    if (settings.fontSize) readerFontSize = settings.fontSize;
-  } catch {}
-
-  saveHymns();
-  renderAll();
-  updateNextNumber();
 }
 
 function saveHymns() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(hymns));
-  updateCount();
+  localStorage.setItem(HYMNS_KEY, JSON.stringify(hymns));
+  updateStats();
 }
 
-function saveSettings() {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-    theme:document.body.classList.contains("dark") ? "dark" : "light",
-    language,
-    fontSize:readerFontSize
-  }));
+function makeId() {
+  return "hymn-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 8);
 }
 
-function updateCount() {
-  const el = document.getElementById("hymnCount");
-  if (el) el.textContent = hymns.length;
+function normalizeText(value) {
+  return String(value || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\u00a0/g, " ")
+    .trim();
 }
 
-function showPage(name) {
-  if (currentPage !== "reader") previousPage = currentPage;
-  currentPage = name;
+function cleanLine(line) {
+  return String(line || "")
+    .replace(/^[\s•·▪●◦]+/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[ch]);
+}
+
+/* ------------------- INDEXEDDB AUDIO STORAGE ------------------- */
+
+function openAudioDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is not supported in this browser."));
+      return;
+    }
+
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = event => {
+      const db = event.target.result;
+      if (!db.objectStoreNames.contains(AUDIO_STORE)) {
+        db.createObjectStore(AUDIO_STORE, { keyPath: "id" });
+      }
+    };
+
+    request.onsuccess = () => {
+      audioDb = request.result;
+      resolve(audioDb);
+    };
+
+    request.onerror = () => reject(request.error);
   });
+}
 
-  const page = document.getElementById(name + "Page");
-  if (page) page.classList.add("active");
+function saveAudioBlob(file, hymnId) {
+  return new Promise((resolve, reject) => {
+    if (!audioDb) {
+      reject(new Error("Audio database is not ready."));
+      return;
+    }
 
-  document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.toggle("active",button.dataset.page === name);
+    const audioId = "audio-" + makeId();
+    const record = {
+      id: audioId,
+      hymnId,
+      name: file.name,
+      type: file.type || "audio/mpeg",
+      size: file.size,
+      blob: file,
+      savedAt: Date.now()
+    };
+
+    const transaction = audioDb.transaction(AUDIO_STORE, "readwrite");
+    transaction.objectStore(AUDIO_STORE).put(record);
+
+    transaction.oncomplete = () => resolve(audioId);
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
   });
-
-  if (name === "library") renderLibrary();
-  if (name === "favorites") renderFavorites();
-  if (name === "home") renderHome();
-  if (name === "add") updateNextNumber();
-
-  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function goBack() {
-  showPage(previousPage || "library");
+function getAudioRecord(audioId) {
+  return new Promise((resolve, reject) => {
+    if (!audioDb || !audioId) {
+      resolve(null);
+      return;
+    }
+
+    const transaction = audioDb.transaction(AUDIO_STORE, "readonly");
+    const request = transaction.objectStore(AUDIO_STORE).get(audioId);
+
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error);
+  });
 }
 
-function nextHymnNumber() {
-  const numbers = hymns
-    .map(h => parseInt(h.number,10))
-    .filter(n => Number.isFinite(n));
+function deleteAudioRecord(audioId) {
+  return new Promise((resolve, reject) => {
+    if (!audioDb || !audioId) return resolve();
 
-  return String(Math.max(0,...numbers) + 1).padStart(3,"0");
+    const transaction = audioDb.transaction(AUDIO_STORE, "readwrite");
+    transaction.objectStore(AUDIO_STORE).delete(audioId);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
 }
 
-function updateNextNumber() {
-  const input = document.getElementById("newNumber");
-  if (input) input.value = nextHymnNumber();
+function getAllAudioRecords() {
+  return new Promise((resolve, reject) => {
+    if (!audioDb) return resolve([]);
+
+    const transaction = audioDb.transaction(AUDIO_STORE, "readonly");
+    const request = transaction.objectStore(AUDIO_STORE).getAll();
+
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function countAudioFiles() {
+  try {
+    const records = await getAllAudioRecords();
+    return records.length;
+  } catch {
+    return 0;
+  }
+}
+
+/* ------------------- PAGE NAVIGATION ------------------- */
+
+function showPage(pageId, button) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+  if (button) button.classList.add("active");
+
+  if (pageId === "favoritesPage") renderFavorites();
+  if (pageId === "homePage") renderHymns();
+  if (pageId === "settingsPage") updateSettings();
+}
+
+function goToReader(hymnId) {
+  const hymn = hymns.find(item => item.id === hymnId);
+  if (!hymn) return;
+
+  currentHymnId = hymnId;
+  renderReader(hymn);
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById("readerPage").classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+}
+
+/* ------------------- HYMN CARDS ------------------- */
+
+function hymnPreview(hymn) {
+  return hymn.chorus || (hymn.verses || []).slice(0, 1).join(" ") || "መዝሙር";
 }
 
 function hymnCard(hymn) {
-  const card = document.createElement("article");
-  card.className = "card hymn-card";
+  const hasAudio = Boolean(hymn.audioId);
 
-  const number = document.createElement("div");
-  number.className = "hymn-number";
-  number.textContent = "#" + hymn.number;
+  return `
+    <article class="hymn-card">
+      <div class="card-top">
+        <span class="hymn-number">NO. ${escapeHtml(hymn.number)}</span>
+        <button class="favorite-btn ${hymn.favorite ? "on" : ""}"
+          onclick="toggleFavorite('${hymn.id}')" aria-label="Favorite">
+          ${hymn.favorite ? "♥" : "♡"}
+        </button>
+      </div>
 
-  const title = document.createElement("h3");
-  title.textContent = hymn.title;
+      <h3>${escapeHtml(hymn.title)}</h3>
+      <p class="preview">${escapeHtml(hymnPreview(hymn))}</p>
 
-  const category = document.createElement("p");
-  category.textContent = hymn.category || "ሌላ";
+      <div class="card-meta">
+        <span>${escapeHtml(hymn.category || "ሌሎች")}</span>
+        <span>${(hymn.verses || []).length} ቤቶች ${hasAudio ? " · ♫" : ""}</span>
+      </div>
 
-  const excerpt = document.createElement("p");
-  excerpt.textContent = (
-    hymn.chorus || hymn.verses?.[0] || hymn.lyrics || ""
-  ).slice(0,100);
-
-  card.append(number,title,category,excerpt);
-  card.addEventListener("click",() => openHymn(hymn.id));
-
-  return card;
+      <div class="card-actions">
+        <button class="btn btn-primary" onclick="goToReader('${hymn.id}')">📖 አንብብ</button>
+        <button class="btn btn-song" onclick="chooseSong('${hymn.id}')">🎵 ዜማ አስገባ</button>
+      </div>
+    </article>
+  `;
 }
 
-function renderHome() {
-  const daily = document.getElementById("dailyHymn");
-  const recent = document.getElementById("recentHymns");
+function renderHymns() {
+  const query = normalizeText(document.getElementById("searchInput")?.value || "")
+    .toLocaleLowerCase();
 
-  const dailyIndex = new Date().getDate() % Math.max(hymns.length,1);
-  daily.innerHTML = "";
-  recent.innerHTML = "";
+  const filtered = hymns.filter(hymn => {
+    const searchable = [
+      hymn.title,
+      hymn.number,
+      hymn.category,
+      hymn.chorus,
+      ...(hymn.verses || [])
+    ].join(" ").toLocaleLowerCase();
 
-  if (hymns[dailyIndex]) daily.appendChild(hymnCard(hymns[dailyIndex]));
+    const matchesSearch = searchable.includes(query);
+    const matchesCategory = activeCategory === "ሁሉም" ||
+      hymn.category === activeCategory;
 
-  [...hymns].reverse().slice(0,4).forEach(h => {
-    recent.appendChild(hymnCard(h));
-  });
-}
-
-function renderLibrary() {
-  const list = document.getElementById("libraryList");
-  const search = (
-    document.getElementById("librarySearch").value || ""
-  ).trim().toLowerCase();
-
-  list.innerHTML = "";
-
-  const categories = ["ሁሉም",...new Set(hymns.map(h => h.category || "ሌላ"))];
-  const filters = document.getElementById("categoryFilters");
-  filters.innerHTML = "";
-
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.className = "chip" + (
-      category === currentCategory ? " active" : ""
-    );
-    button.textContent = category;
-    button.onclick = () => {
-      currentCategory = category;
-      renderLibrary();
-    };
-    filters.appendChild(button);
+    return matchesSearch && matchesCategory;
   });
 
-  const filtered = hymns.filter(h => {
-    const text = [
-      h.title,h.number,h.category,h.chorus,
-      ...(h.verses || []),h.lyrics
-    ].join(" ").toLowerCase();
+  document.getElementById("hymnGrid").innerHTML = filtered.length
+    ? filtered.map(hymnCard).join("")
+    : `<div class="empty"><span>♫</span>ምንም መዝሙር አልተገኘም።</div>`;
 
-    return text.includes(search) &&
-      (currentCategory === "ሁሉም" || h.category === currentCategory);
-  });
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty">ምንም መዝሙር አልተገኘም።</div>';
-    return;
-  }
-
-  filtered.forEach(h => list.appendChild(hymnCard(h)));
+  document.getElementById("resultCount").textContent = filtered.length + " መዝሙር";
+  updateStats();
 }
 
 function renderFavorites() {
-  const list = document.getElementById("favoritesList");
-  list.innerHTML = "";
-
-  const favorites = hymns.filter(h => h.favorite);
-
-  if (!favorites.length) {
-    list.innerHTML = '<div class="empty">ገና የተወደደ መዝሙር የለም።</div>';
-    return;
-  }
-
-  favorites.forEach(h => list.appendChild(hymnCard(h)));
+  const favorites = hymns.filter(hymn => hymn.favorite);
+  document.getElementById("favoritesGrid").innerHTML = favorites.length
+    ? favorites.map(hymnCard).join("")
+    : `<div class="empty"><span>♡</span>ገና የተወደደ መዝሙር የለም።</div>`;
 }
 
-function renderAll() {
-  renderHome();
-  renderLibrary();
-  renderFavorites();
-  updateCount();
+function setCategory(category, button) {
+  activeCategory = category;
+  document.querySelectorAll(".chip").forEach(chip => chip.classList.remove("active"));
+  button.classList.add("active");
+  renderHymns();
 }
 
-function searchFromHome() {
-  document.getElementById("librarySearch").value =
-    document.getElementById("homeSearch").value;
-  showPage("library");
-  renderLibrary();
-}
-
-function openHymn(id) {
-  const hymn = hymns.find(h => h.id === id);
-  if (!hymn) return;
-
-  currentHymnId = id;
-
-  const content = document.getElementById("readerContent");
-  content.innerHTML = "";
-
-  const number = document.createElement("div");
-  number.className = "hymn-number";
-  number.style.textAlign = "center";
-  number.textContent = "መዝሙር #" + hymn.number;
-
-  const title = document.createElement("h1");
-  title.className = "reader-title";
-  title.textContent = hymn.title;
-
-  content.append(number,title);
-
-  if (hymn.chorus) {
-    const chorus = document.createElement("div");
-    chorus.className = "chorus";
-    chorus.textContent = "አዝማች\n" + hymn.chorus;
-    content.appendChild(chorus);
-  }
-
-  (hymn.verses || []).forEach((verse,index) => {
-    const el = document.createElement("div");
-    el.className = "verse";
-    el.textContent = (index + 1) + ". " + verse;
-    el.style.fontSize = readerFontSize + "px";
-    content.appendChild(el);
-  });
-
-  if (!hymn.chorus && !hymn.verses?.length && hymn.lyrics) {
-    const lyrics = document.createElement("div");
-    lyrics.className = "verse";
-    lyrics.textContent = hymn.lyrics;
-    content.appendChild(lyrics);
-  }
-
-  const player = document.getElementById("audioPlayer");
-  player.pause();
-  player.removeAttribute("src");
-
-  if (hymn.audioData) player.src = hymn.audioData;
-
-  showPage("reader");
-  updateFavoriteButton();
-}
-
-function toggleFavorite() {
-  const hymn = hymns.find(h => h.id === currentHymnId);
+function toggleFavorite(id) {
+  const hymn = hymns.find(item => item.id === id);
   if (!hymn) return;
 
   hymn.favorite = !hymn.favorite;
   saveHymns();
-  updateFavoriteButton();
+  renderHymns();
   renderFavorites();
 
-  toast(hymn.favorite ? "♡ ወደ ተወዳጆች ተጨምሯል" : "ከተወዳጆች ተወግዷል");
+  if (currentHymnId === id) renderReader(hymn);
 }
 
-function updateFavoriteButton() {
-  const hymn = hymns.find(h => h.id === currentHymnId);
-  const button = document.getElementById("favoriteButton");
+function updateStats() {
+  const favorites = hymns.filter(hymn => hymn.favorite).length;
 
-  if (button) {
-    button.textContent = hymn?.favorite ? "♥ ተወዳጅ" : "♡ ተወዳጅ";
-  }
-}
+  document.getElementById("totalCount").textContent = hymns.length;
+  document.getElementById("favoriteCount").textContent = favorites;
+  document.getElementById("settingsHymnCount").textContent = hymns.length;
 
-function changeFont(amount) {
-  readerFontSize = Math.max(13,Math.min(34,readerFontSize + amount));
-
-  document.querySelectorAll(".verse").forEach(el => {
-    el.style.fontSize = readerFontSize + "px";
+  countAudioFiles().then(count => {
+    document.getElementById("audioCount").textContent = count;
+    document.getElementById("settingsAudioCount").textContent = count;
   });
+}
 
-  saveSettings();
+/* ------------------- READER ------------------- */
+
+function renderReader(hymn) {
+  const verses = hymn.verses || [];
+
+  document.getElementById("readerContent").innerHTML = `
+    <div class="reader-title">
+      <small>NO. ${escapeHtml(hymn.number)} · ${escapeHtml(hymn.category || "ሌሎች")}</small>
+      <h2>${escapeHtml(hymn.title)}</h2>
+    </div>
+
+    <div class="reader-tools">
+      <button class="btn btn-soft" onclick="changeFont(-1)">A−</button>
+      <button class="btn btn-soft" onclick="changeFont(1)">A+</button>
+      <button class="btn btn-soft" onclick="toggleStage()">⛶ Stage</button>
+      <button class="btn btn-soft" onclick="shareHymn('${hymn.id}')">↗ Share</button>
+      <button class="btn btn-soft" onclick="toggleFavorite('${hymn.id}')">
+        ${hymn.favorite ? "♥" : "♡"}
+      </button>
+      <button class="btn btn-song" onclick="chooseSong('${hymn.id}')">🎵 ዜማ አስገባ</button>
+    </div>
+
+    ${hymn.chorus ? `
+      <div class="chorus reader-content">
+        <strong>አዝማች</strong><br>${escapeHtml(hymn.chorus)}
+      </div>` : ""}
+
+    <div class="reader-content" id="readerVerses">
+      ${verses.map((verse, index) => `
+        <div class="verse">
+          <strong>${index + 1}.</strong> ${escapeHtml(verse)}
+        </div>
+      `).join("")}
+    </div>
+
+    ${!hymn.chorus && !verses.length
+      ? `<p class="muted">የዚህ መዝሙር ግጥም አልተገኘም።</p>`
+      : ""}
+  `;
+
+  document.getElementById("readerContent").style.fontSize = fontSize + "px";
+  updatePlayerForHymn(hymn);
+}
+
+function changeFont(delta) {
+  fontSize = Math.max(13, Math.min(29, fontSize + delta));
+  const content = document.getElementById("readerContent");
+  if (content) content.style.fontSize = fontSize + "px";
 }
 
 function toggleStage() {
-  const reader = document.querySelector(".reader");
-  const isStage = reader.dataset.stage === "true";
-
-  reader.dataset.stage = String(!isStage);
-  reader.style.maxWidth = isStage ? "760px" : "100%";
-
-  document.querySelectorAll(".verse").forEach(el => {
-    el.style.fontSize = isStage ? readerFontSize + "px" : "30px";
-    el.style.lineHeight = isStage ? "2" : "2.3";
-  });
+  document.body.classList.toggle("stage-mode");
 }
 
-/* AUTO-FORMAT ENGINE */
-
-function cleanText(text) {
-  return String(text || "")
-    .replace(/\r\n?/g,"\n")
-    .replace(/\u00a0/g," ")
-    .replace(/[ \t]+\n/g,"\n")
-    .replace(/\n{3,}/g,"\n\n")
-    .trim();
-}
-
-function isVerseStart(line) {
-  return /^\s*\d{1,3}\s*(?:\)|\.|-|፡|።|:)\s*/.test(line);
-}
-
-function removeVerseNumber(line) {
-  return line.replace(
-    /^\s*\d{1,3}\s*(?:\)|\.|-|፡|።|:)\s*/,
-    ""
-  ).trim();
-}
-
-function autoFormatHymn(rawText) {
-  const text = cleanText(rawText);
-
-  if (!text) {
-    return {
-      title:"",
-      chorus:"",
-      verses:[],
-      category:"ሌላ"
-    };
-  }
-
-  let lines = text
-    .split("\n")
-    .map(line => line.trim())
-    .filter(Boolean);
-
-  lines = lines.filter(line =>
-    !/^(?:share|print|download|listen|copyright)\s*$/i.test(line)
-  );
-
-  let title = lines.shift() || "";
-
-  title = title
-    .replace(/^#+\s*/,"")
-    .replace(/^(?:መዝሙር|hymn)\s*[\d፡:.-]*\s*/i,"")
-    .replace(/^\s*ርዕስ\s*[:：]\s*/,"")
-    .trim();
-
-  let chorusLines = [];
-  const verses = [];
-  let currentVerse = "";
-  let inVerses = false;
-
-  function finishVerse() {
-    if (currentVerse.trim()) {
-      verses.push(currentVerse.trim());
-    }
-    currentVerse = "";
-  }
-
-  for (const line of lines) {
-    const chorusMarker = line.match(
-      /^(?:አዝማች|አዝማጭ|chorus|refrain)\s*[:：]?\s*(.*)$/i
-    );
-
-    if (chorusMarker) {
-      if (inVerses) finishVerse();
-
-      inVerses = false;
-
-      const rest = chorusMarker[1].trim();
-      if (rest) chorusLines.push(rest);
-
-      continue;
-    }
-
-    if (isVerseStart(line)) {
-      if (inVerses) finishVerse();
-
-      inVerses = true;
-      currentVerse = removeVerseNumber(line);
-      continue;
-    }
-
-    if (inVerses) {
-      currentVerse += (currentVerse ? "\n" : "") + line;
-    } else {
-      chorusLines.push(line);
-    }
-  }
-
-  finishVerse();
-
-  let chorus = chorusLines.join("\n").trim();
-
-  if (!verses.length && chorus) {
-    verses.push(chorus);
-    chorus = "";
-  }
-
-  if (
-    chorus &&
-    chorus.split("\n")[0].trim().toLowerCase() === title.toLowerCase()
-  ) {
-    chorus = chorus.split("\n").slice(1).join("\n").trim();
-  }
-
-  const allText = text.toLowerCase();
-  let category = "ሌላ";
-
-  if (/ማርያም|mary/i.test(allText)) category = "ማርያም";
-  else if (/ቅዳሴ|mass|eucharist/i.test(allText)) category = "ቅዳሴ";
-  else if (/ጸሎት|prayer/i.test(allText)) category = "ጸሎት";
-  else if (/ምስጋና|praise/i.test(allText)) category = "ምስጋና";
-
-  return {title,chorus,verses,category};
-}
-
-function formatPastedHymn() {
-  const raw = document.getElementById("newVerses").value;
-  const parsed = autoFormatHymn(raw);
-
-  if (!parsed.title && !parsed.verses.length && !parsed.chorus) {
-    toast("እባክዎ የመዝሙሩን ጽሑፍ ያስገቡ።");
-    return false;
-  }
-
-  document.getElementById("newTitle").value = parsed.title;
-  document.getElementById("newChorus").value = parsed.chorus;
-
-  document.getElementById("newVerses").value =
-    parsed.verses.map((verse,index) =>
-      (index + 1) + ") " + verse
-    ).join("\n\n");
-
-  if (parsed.category !== "ሌላ") {
-    document.getElementById("newCategory").value = parsed.category;
-  }
-
-  updateNextNumber();
-  return true;
-}
-
-/* SAVE HYMN */
-
-function createId() {
-  return "hymn-" + Date.now() + "-" +
-    Math.random().toString(36).slice(2,8);
-}
-
-function parseStanzas(text) {
-  const cleaned = cleanText(text);
-  if (!cleaned) return [];
-
-  const lines = cleaned.split("\n");
-  const verses = [];
-  let current = "";
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-
-    if (isVerseStart(trimmed)) {
-      if (current.trim()) verses.push(current.trim());
-      current = removeVerseNumber(trimmed);
-    } else {
-      current += (current ? "\n" : "") + trimmed;
-    }
-  }
-
-  if (current.trim()) verses.push(current.trim());
-
-  return verses;
-}
-
-function saveManualHymn() {
-  const title = document.getElementById("newTitle").value.trim();
-  const category = document.getElementById("newCategory").value;
-  const chorus = document.getElementById("newChorus").value.trim();
-  const stanzasText = document.getElementById("newVerses").value.trim();
-  const audioFile = document.getElementById("newAudio").files[0];
-
-  if (!title) {
-    toast("የመዝሙሩን ርዕስ ያስገቡ።");
-    document.getElementById("newTitle").focus();
-    return;
-  }
-
-  const verses = parseStanzas(stanzasText);
-
-  if (!chorus && !verses.length) {
-    toast("እባክዎ የመዝሙሩን ግጥም ያስገቡ።");
-    document.getElementById("newVerses").focus();
-    return;
-  }
-
-  const hymn = {
-    id:createId(),
-    number:nextHymnNumber(),
-    title,
-    category,
-    chorus,
-    verses,
-    favorite:false
-  };
-
-  function finishSave() {
-    hymns.push(hymn);
-    saveHymns();
-    renderAll();
-    clearAddForm();
-
-    toast("✨ መዝሙሩ ተቀምጧል! (Saved)");
-    openHymn(hymn.id);
-  }
-
-  if (audioFile) {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      hymn.audioData = reader.result;
-      finishSave();
-    };
-
-    reader.onerror = () => {
-      toast("የድምፅ ፋይሉን ማንበብ አልተቻለም።");
-    };
-
-    reader.readAsDataURL(audioFile);
-  } else {
-    finishSave();
-  }
-}
-
-function clearAddForm() {
-  document.getElementById("newTitle").value = "";
-  document.getElementById("newChorus").value = "";
-  document.getElementById("newVerses").value = "";
-  document.getElementById("newAudio").value = "";
-  updateNextNumber();
-}
-
-/* PASTE AUTO-SAVE */
-
-let pasteSaveTimer = null;
-
-function handleStanzasPaste() {
-  clearTimeout(pasteSaveTimer);
-
-  pasteSaveTimer = setTimeout(() => {
-    const pastedText = document.getElementById("newVerses").value.trim();
-
-    if (!pastedText) return;
-
-    if (formatPastedHymn()) {
-      saveManualHymn();
-    }
-  },150);
-}
-
-/* CLIPBOARD DETECTOR */
-
-function looksLikeHymn(text) {
-  const cleaned = cleanText(text);
-
-  if (cleaned.length < 35) return false;
-
-  const hasVerseNumbers =
-    /(?:^|\n)\s*\d{1,2}\s*[\).፡።-]/m.test(cleaned);
-
-  const hasChorus =
-    /አዝማች|አዝማጭ|chorus|refrain/i.test(cleaned);
-
-  const hasHymnWords =
-    /መዝሙር|እግዚአብሔር|ኢየሱስ|ማርያም|ጌታ|ምስጋና|hymn/i.test(cleaned);
-
-  return hasVerseNumbers || (hasChorus && hasHymnWords);
-}
-
-async function checkClipboard(showFeedback = false) {
-  if (!navigator.clipboard || !navigator.clipboard.readText) {
-    if (showFeedback) {
-      toast("Clipboard ለመፈተሽ HTTPS እና የአሳሽ ፈቃድ ያስፈልጋሉ።");
-    }
-    return;
-  }
-
-  try {
-    const text = cleanText(await navigator.clipboard.readText());
-
-    if (!text || !looksLikeHymn(text)) {
-      if (showFeedback) toast("አዲስ የመዝሙር ጽሑፍ አልተገኘም።");
-      return;
-    }
-
-    pendingClipboardText = text;
-    document.getElementById("clipboardBanner").classList.add("show");
-
-    if (showFeedback) toast("የመዝሙር ጽሑፍ ተገኝቷል።");
-
-  } catch (error) {
-    console.warn("Clipboard access failed:",error);
-
-    if (showFeedback) {
-      toast("Clipboard ፈቃድ አልተሰጠም። እንደገና ይሞክሩ።");
-    }
-  }
-}
-
-function importClipboard() {
-  if (!pendingClipboardText) return;
-
-  document.getElementById("newVerses").value = pendingClipboardText;
-
-  const success = formatPastedHymn();
-
-  document.getElementById("clipboardBanner").classList.remove("show");
-  pendingClipboardText = "";
-
-  if (success) saveManualHymn();
-}
-
-/* SHARING */
-
-async function shareCurrentHymn() {
-  const hymn = hymns.find(h => h.id === currentHymnId);
+async function shareHymn(id) {
+  const hymn = hymns.find(item => item.id === id);
   if (!hymn) return;
 
   const text = [
     hymn.title,
-    hymn.chorus ? "አዝማች:\n" + hymn.chorus : "",
-    ...(hymn.verses || []).map((v,i) => (i + 1) + ") " + v)
-  ].filter(Boolean).join("\n\n");
+    "",
+    hymn.chorus ? "አዝማች\n" + hymn.chorus : "",
+    ...(hymn.verses || []).map((verse, index) => `${index + 1}) ${verse}`)
+  ].filter(Boolean).join("\n");
 
   if (navigator.share) {
     try {
-      await navigator.share({title:hymn.title,text});
-    } catch (error) {
-      if (error.name !== "AbortError") console.warn(error);
-    }
+      await navigator.share({ title: hymn.title, text });
+    } catch {}
   } else {
-    await copyText(text);
+    await navigator.clipboard.writeText(text);
     toast("መዝሙሩ ተቀድቷል።");
   }
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-  }
+/* ------------------- MAGIC PASTE PARSER ------------------- */
+
+const VERSE_PATTERN =
+  /^\s*(?:(?:verse|ቤት)\s*)?(\d{1,2}|[፩-፲፱])\s*[.)።፣፦:]\s*(.*)$/i;
+
+const AMHARIC_NUMBERS = {
+  "፩": 1, "፪": 2, "፫": 3, "፬": 4, "፭": 5,
+  "፮": 6, "፯": 7, "፰": 8, "፱": 9, "፲": 10,
+  "፲፩": 11, "፲፪": 12, "፲፫": 13, "፲፬": 14,
+  "፲፭": 15, "፲፮": 16, "፲፯": 17, "፲፰": 18,
+  "፲፱": 19
+};
+
+function parseVerseNumber(value) {
+  return /^\d+$/.test(value) ? Number(value) : (AMHARIC_NUMBERS[value] || 0);
 }
 
-/* WEB SHARE TARGET */
-
-function getShareParameters() {
-  const params = new URLSearchParams(window.location.search);
-
-  return {
-    title:params.get("title") || "",
-    text:params.get("text") || "",
-    url:params.get("url") || ""
-  };
+function isChorusLabel(line) {
+  return /^(አዝማች|አዝማች፦|አዝማች:|chorus|refrain)\s*$/i.test(
+    cleanLine(line)
+  );
 }
 
-async function fetchSharedPage(url) {
-  if (!url) return "";
-
-  let target;
-
-  try {
-    target = new URL(url);
-  } catch {
-    return "";
-  }
-
-  if (!["http:","https:"].includes(target.protocol)) return "";
-
-  if (!["wikimezmur.org","www.wikimezmur.org"].includes(target.hostname)) {
-    return "";
-  }
-
-  try {
-    const response = await fetch(target.href);
-
-    if (response.ok) return await response.text();
-  } catch (error) {
-    console.warn("Direct fetch failed:",error);
-  }
-
-  try {
-    const proxy =
-      "https://api.allorigins.win/raw?url=" +
-      encodeURIComponent(target.href);
-
-    const response = await fetch(proxy);
-
-    if (response.ok) return await response.text();
-  } catch (error) {
-    console.warn("Proxy fetch failed:",error);
-  }
-
-  return "";
+function isSeparator(line) {
+  const s = cleanLine(line);
+  return /^(={3,}|-{3,}|\*{3,}|_{3,}|#{3,}|የሚቀጥለው መዝሙር|መዝሙር\s*\d+)\s*$/i.test(s);
 }
 
-function htmlToText(html) {
-  const doc = new DOMParser().parseFromString(html,"text/html");
+function isMetadataLine(line) {
+  const s = cleanLine(line);
+  return /^(https?:\/\/|www\.|source:|website:|wikimezmur|telegram:|whatsapp:)/i.test(s);
+}
 
-  doc.querySelectorAll(
-    "script,style,nav,footer,header,iframe,noscript"
-  ).forEach(el => el.remove());
+function parseSingleHymn(block) {
+  let lines = normalizeText(block).split("\n").map(cleanLine);
 
-  const title =
-    doc.querySelector("h1")?.textContent ||
-    doc.querySelector("title")?.textContent || "";
-
-  const main = doc.querySelector(
-    "main,article,.entry-content,.post-content"
+  lines = lines.filter((line, index) =>
+    line || (index > 0 && lines[index - 1] !== "")
   );
 
-  return {
-    title:cleanText(title),
-    text:cleanText(main?.innerText || doc.body?.innerText || "")
-  };
-}
+  while (lines.length && !lines[0]) lines.shift();
+  while (lines.length && !lines[lines.length - 1]) lines.pop();
 
-async function processShareTarget() {
-  const shared = getShareParameters();
+  lines = lines.filter(line => !isMetadataLine(line));
 
-  if (!shared.title && !shared.text && !shared.url) return;
+  if (!lines.length) return null;
 
-  let sourceText = [shared.title,shared.text].filter(Boolean).join("\n");
+  let title = "";
+  let chorusLines = [];
+  let verses = [];
+  let currentVerse = null;
+  let chorusStarted = false;
+  let contentStarted = false;
 
-  if (shared.url) {
-    const html = await fetchSharedPage(shared.url);
+  // The first meaningful non-numbered line is the title.
+  // If the first line is a chorus or verse marker, use a fallback title.
+  let titleIndex = lines.findIndex(line => line && !isSeparator(line));
+  if (titleIndex < 0) return null;
 
-    if (html) {
-      const page = htmlToText(html);
+  const firstLine = lines[titleIndex];
+  const firstIsVerse = VERSE_PATTERN.test(firstLine);
+  const firstIsChorus = isChorusLabel(firstLine);
 
-      sourceText = [
-        shared.title || page.title,
-        shared.text,
-        page.text
-      ].filter(Boolean).join("\n");
+  if (!firstIsVerse && !firstIsChorus) {
+    title = firstLine.replace(/^(ርዕስ|title)\s*[:：-]\s*/i, "").trim();
+    lines.splice(titleIndex, 1);
+  }
+
+  for (const rawLine of lines) {
+    const line = cleanLine(rawLine);
+    if (!line) continue;
+
+    if (isSeparator(line)) continue;
+
+    if (isChorusLabel(line)) {
+      if (currentVerse) {
+        verses.push(currentVerse.trim());
+        currentVerse = null;
+      }
+      chorusStarted = true;
+      contentStarted = true;
+      continue;
+    }
+
+    const verseMatch = line.match(VERSE_PATTERN);
+
+    if (verseMatch) {
+      if (currentVerse) verses.push(currentVerse.trim());
+
+      currentVerse = verseMatch[2] || "";
+      chorusStarted = false;
+      contentStarted = true;
+      continue;
+    }
+
+    // Lines after the title but before numbered verses are treated as chorus.
+    if (chorusStarted || (!contentStarted && !currentVerse)) {
+      chorusLines.push(line);
+      continue;
+    }
+
+    if (currentVerse !== null) {
+      currentVerse += (currentVerse ? "\n" : "") + line;
+    } else {
+      // An unnumbered continuation remains part of the chorus.
+      chorusLines.push(line);
     }
   }
 
-  if (!sourceText.trim()) return;
+  if (currentVerse) verses.push(currentVerse.trim());
 
-  const parsed = autoFormatHymn(sourceText);
+  // Remove accidental duplicate blank content.
+  chorusLines = chorusLines.filter(Boolean);
+  verses = verses.map(v => v.trim()).filter(Boolean);
 
-  if (!parsed.title) return;
+  const chorus = chorusLines.join("\n").trim();
 
-  const hymn = {
-    id:createId(),
-    number:nextHymnNumber(),
-    title:parsed.title,
-    category:parsed.category,
-    chorus:parsed.chorus,
-    verses:parsed.verses,
-    favorite:false
+  if (!title) {
+    title = chorus.split("\n")[0] || verses[0]?.slice(0, 55) || "";
+  }
+
+  if (!title) return null;
+
+  return {
+    title: title.slice(0, 180),
+    chorus,
+    verses,
+    category: guessCategory(title + " " + chorus + " " + verses.join(" "))
   };
-
-  hymns.push(hymn);
-  saveHymns();
-  renderAll();
-  openHymn(hymn.id);
-
-  toast("✨ መዝሙሩ በራሱ ተስተካክሎ ተቀምጧል! (Auto-Saved)");
-
-  window.history.replaceState(
-    {},
-    document.title,
-    window.location.pathname
-  );
 }
 
-/* THEME AND LANGUAGE */
+function guessCategory(text) {
+  const value = String(text || "");
+
+  if (/ማርያም|እመቤት|ድንግል|ጽዮን/.test(value)) return "የእመቤታችን";
+  if (/ቅዱስ|ቅድስት|ጻድቅ|ሰማዕት/.test(value)) return "ቅዱሳን";
+  if (/ጾም|ስቅለት|መስቀል|ሕማማት/.test(value)) return "ጾም";
+  if (/ምስጋና|እናመስግን|ክብር|ምስጋና/.test(value)) return "ምስጋና";
+
+  return "ሌሎች";
+}
+
+/*
+  Batch splitting:
+  1. Explicit separator lines always split hymns.
+  2. Two or more blank lines followed by a likely title can split.
+  3. Numbered verses remain inside their current hymn.
+  For best results, use a clear separator line between pasted hymns.
+*/
+function splitHymnBatch(text) {
+  const lines = normalizeText(text).split("\n");
+  const blocks = [];
+  let current = [];
+  let pendingBlankLines = 0;
+
+  function flush() {
+    const block = current.join("\n").trim();
+    if (block) blocks.push(block);
+    current = [];
+    pendingBlankLines = 0;
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = cleanLine(line);
+
+    if (isSeparator(trimmed)) {
+      flush();
+      continue;
+    }
+
+    if (!trimmed) {
+      pendingBlankLines++;
+      continue;
+    }
+
+    const isVerse = VERSE_PATTERN.test(trimmed);
+    const isChorus = isChorusLabel(trimmed);
+
+    // A new likely title after a substantial blank gap.
+    if (
+      pendingBlankLines >= 2 &&
+      current.some(item => cleanLine(item)) &&
+      !isVerse &&
+      !isChorus
+    ) {
+      const parsed = parseSingleHymn(current.join("\n"));
+      const previousHasVerses = parsed && parsed.verses.length > 0;
+      const previousHasChorus = parsed && Boolean(parsed.chorus);
+
+      if (previousHasVerses || previousHasChorus) flush();
+    }
+
+    if (pendingBlankLines && current.length) {
+      current.push("");
+    }
+
+    pendingBlankLines = 0;
+    current.push(line);
+  }
+
+  flush();
+  return blocks;
+}
+
+function nextHymnNumber() {
+  const numbers = hymns
+    .map(hymn => Number(String(hymn.number || "").replace(/\D/g, "")))
+    .filter(Number.isFinite);
+
+  return String(Math.max(0, ...numbers) + 1).padStart(3, "0");
+}
+
+function makeFingerprint(hymn) {
+  return (hymn.title + "|" + hymn.chorus + "|" + hymn.verses.join("|"))
+    .toLocaleLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function magicPasteAndSave() {
+  const box = document.getElementById("magicPasteBox");
+  const raw = normalizeText(box.value);
+
+  if (!raw) {
+    toast("እባክዎ መጀመሪያ መዝሙር ይለጥፉ።");
+    box.focus();
+    return;
+  }
+
+  const blocks = splitHymnBatch(raw);
+  const existing = new Set(hymns.map(makeFingerprint));
+
+  const imported = [];
+  const duplicates = [];
+  const invalid = [];
+
+  for (const block of blocks) {
+    const parsed = parseSingleHymn(block);
+
+    if (!parsed || !parsed.title) {
+      invalid.push(block);
+      continue;
+    }
+
+    const fingerprint = makeFingerprint(parsed);
+
+    if (existing.has(fingerprint)) {
+      duplicates.push(parsed.title);
+      continue;
+    }
+
+    const hymn = {
+      id: makeId(),
+      number: nextHymnNumber(),
+      title: parsed.title,
+      category: parsed.category,
+      chorus: parsed.chorus,
+      verses: parsed.verses,
+      favorite: false,
+      audioId: null,
+      createdAt: Date.now()
+    };
+
+    hymns.push(hymn);
+    existing.add(fingerprint);
+    imported.push(hymn);
+  }
+
+  if (!imported.length) {
+    toast(duplicates.length
+      ? "እነዚህ መዝሙሮች ቀድሞውኑ ተቀምጠዋል።"
+      : "መዝሙር ማወቅ አልተቻለም፤ የጽሑፉን ቅርጸት ያረጋግጡ።"
+    );
+    return;
+  }
+
+  saveHymns();
+  box.value = "";
+  document.getElementById("pasteCharCount").textContent = "0 ቁምፊዎች";
+  renderHymns();
+
+  const summary = `✨ ${imported.length} መዝሙር በራሱ ተስተካክሎ ተቀምጧል!`;
+  const details = duplicates.length
+    ? ` ${duplicates.length} ድግግሞሽ ተወግዷል።`
+    : "";
+
+  toast(summary + details);
+  console.log("Imported hymns:", imported, "Duplicates:", duplicates, "Unparsed:", invalid);
+}
+
+/* Live character counter */
+document.getElementById("magicPasteBox").addEventListener("input", event => {
+  document.getElementById("pasteCharCount").textContent =
+    event.target.value.length.toLocaleString() + " ቁምፊዎች";
+});
+
+/* ------------------- AUDIO IMPORT ------------------- */
+
+function chooseSong(hymnId) {
+  pendingAudioHymnId = hymnId;
+  document.getElementById("singleAudioInput").click();
+}
+
+function addSongToCurrent() {
+  if (!currentHymnId) {
+    toast("መጀመሪያ መዝሙር ይክፈቱ።");
+    return;
+  }
+
+  chooseSong(currentHymnId);
+}
+
+document.getElementById("singleAudioInput").addEventListener("change", async event => {
+  const file = event.target.files?.[0];
+  const hymnId = pendingAudioHymnId;
+  event.target.value = "";
+
+  if (!file || !hymnId) return;
+
+  if (!file.type.startsWith("audio/") && !/\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(file.name)) {
+    toast("እባክዎ የድምፅ ፋይል ይምረጡ።");
+    return;
+  }
+
+  await attachAudioFile(file, hymnId);
+});
+
+async function attachAudioFile(file, hymnId) {
+  const hymn = hymns.find(item => item.id === hymnId);
+  if (!hymn) return;
+
+  try {
+    toast("ዜማው በማከማቻ ላይ ነው...");
+
+    // Save the new audio first. Keep the previous audio if saving fails.
+    const newAudioId = await saveAudioBlob(file, hymnId);
+    const oldAudioId = hymn.audioId;
+
+    hymn.audioId = newAudioId;
+    saveHymns();
+
+    if (oldAudioId && oldAudioId !== newAudioId) {
+      await deleteAudioRecord(oldAudioId);
+    }
+
+    currentHymnId = hymnId;
+    await playHymnAudio(hymn);
+
+    updatePlayerForHymn(hymn);
+    renderHymns();
+
+    if (document.getElementById("readerPage").classList.contains("active")) {
+      renderReader(hymn);
+    }
+
+    toast("🎵 ዜማው ተቀምጧል፤ ማዳመጥ ጀምሯል!");
+  } catch (error) {
+    console.error(error);
+    toast("ዜማውን ማስቀመጥ አልተቻለም። የማከማቻ ፈቃድን ያረጋግጡ።");
+  }
+}
+
+async function playHymnAudio(hymn) {
+  if (!hymn || !hymn.audioId) {
+    toast("ለዚህ መዝሙር የተቀመጠ ዜማ የለም።");
+    return;
+  }
+
+  try {
+    const record = await getAudioRecord(hymn.audioId);
+
+    if (!record || !record.blob) {
+      toast("የዜማው ፋይል አልተገኘም።");
+      return;
+    }
+
+    if (audioElement.dataset.objectUrl) {
+      URL.revokeObjectURL(audioElement.dataset.objectUrl);
+    }
+
+    const objectUrl = URL.createObjectURL(record.blob);
+    audioElement.dataset.objectUrl = objectUrl;
+    audioElement.src = objectUrl;
+    currentHymnId = hymn.id;
+
+    updatePlayerForHymn(hymn);
+
+    try {
+      await audioElement.play();
+      document.getElementById("playerPlay").textContent = "Ⅱ";
+    } catch (error) {
+      document.getElementById("playerPlay").textContent = "▶";
+      toast("ዜማው ተዘጋጅቷል። ለማጫወት Play ይጫኑ።");
+    }
+  } catch (error) {
+    console.error(error);
+    toast("የዜማ ፋይሉን መክፈት አልተቻለም።");
+  }
+}
+
+function updatePlayerForHymn(hymn) {
+  if (!hymn) return;
+
+  document.getElementById("playerTitle").textContent = hymn.title;
+  document.getElementById("playerSubtitle").textContent =
+    hymn.audioId ? "♫ ዜማ ተቀምጧል" : "ዜማ ለማዳመጥ ያስገቡ";
+}
+
+function togglePlayback() {
+  if (!audioElement.src) {
+    if (currentHymnId) {
+      const hymn = hymns.find(item => item.id === currentHymnId);
+      if (hymn) playHymnAudio(hymn);
+    } else {
+      toast("መጀመሪያ የዜማ ያለውን መዝሙር ይምረጡ።");
+    }
+    return;
+  }
+
+  if (audioElement.paused) {
+    audioElement.play().catch(() => toast("ማጫወት አልተቻለም።"));
+  } else {
+    audioElement.pause();
+  }
+}
+
+audioElement.addEventListener("play", () => {
+  document.getElementById("playerPlay").textContent = "Ⅱ";
+});
+
+audioElement.addEventListener("pause", () => {
+  document.getElementById("playerPlay").textContent = "▶";
+});
+
+audioElement.addEventListener("ended", () => {
+  document.getElementById("playerPlay").textContent = "▶";
+});
+
+/* ------------------- MULTIPLE AUDIO FILE IMPORT ------------------- */
+
+function normalizeMatchName(value) {
+  return String(value || "")
+    .toLocaleLowerCase()
+    .replace(/\.[a-z0-9]{2,5}$/i, "")
+    .replace(/^\s*\d+\s*[-_. )]*/, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "")
+    .trim();
+}
+
+function scoreAudioMatch(filename, hymn) {
+  const fileBase = filename.replace(/\.[^.]+$/, "");
+  const normalizedFile = normalizeMatchName(fileBase);
+  const normalizedTitle = normalizeMatchName(hymn.title);
+  const normalizedNumber = normalizeMatchName(hymn.number);
+
+  if (!normalizedFile) return 0;
+  if (normalizedFile === normalizedTitle) return 100;
+  if (normalizedFile === normalizedNumber) return 95;
+
+  if (normalizedFile.includes(normalizedTitle) ||
+      normalizedTitle.includes(normalizedFile)) return 85;
+
+  if (normalizedFile.startsWith(normalizedNumber) && normalizedNumber) return 90;
+
+  // Check a title with spaces or a number prefix.
+  const raw = fileBase.toLocaleLowerCase();
+  const title = hymn.title.toLocaleLowerCase();
+
+  if (raw.includes(title)) return 80;
+
+  return 0;
+}
+
+async function bulkAudioImport(fileList) {
+  const files = Array.from(fileList || []).filter(file =>
+    file.type.startsWith("audio/") ||
+    /\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(file.name)
+  );
+
+  if (!files.length) {
+    toast("የድምፅ ፋይሎች አልተመረጡም።");
+    return;
+  }
+
+  if (!hymns.length) {
+    toast("መጀመሪያ መዝሙሮችን ያስገቡ።");
+    return;
+  }
+
+  const resultBox = document.getElementById("bulkImportResult");
+  let matched = 0;
+  let unmatched = [];
+
+  resultBox.textContent = "የዜማ ፋይሎችን በማዛመድ ላይ...";
+
+  for (const file of files) {
+    let bestHymn = null;
+    let bestScore = 0;
+
+    for (const hymn of hymns) {
+      const score = scoreAudioMatch(file.name, hymn);
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestHymn = hymn;
+      }
+    }
+
+    // Require a meaningful filename match; don't attach an uncertain file.
+    if (!bestHymn || bestScore < 80) {
+      unmatched.push(file.name);
+      continue;
+    }
+
+    try {
+      const newAudioId = await saveAudioBlob(file, bestHymn.id);
+      const oldAudioId = bestHymn.audioId;
+      bestHymn.audioId = newAudioId;
+
+      if (oldAudioId && oldAudioId !== newAudioId) {
+        await deleteAudioRecord(oldAudioId);
+      }
+
+      matched++;
+    } catch (error) {
+      console.error("Audio import failed:", file.name, error);
+      unmatched.push(file.name);
+    }
+  }
+
+  saveHymns();
+  renderHymns();
+
+  let report = `✓ ${matched} ዜማ ተዛምዶ ተቀምጧል።`;
+
+  if (unmatched.length) {
+    report += `<br>⚠ ${unmatched.length} ፋይል ከመዝሙር ጋር አልተዛመደም፦<br>` +
+      unmatched.map(escapeHtml).join("<br>");
+  }
+
+  resultBox.innerHTML = report;
+  toast(`${matched} ዜማ በተሳካ ሁኔታ ተያይዟል።`);
+
+  // Play the first imported matching hymn.
+  if (matched > 0) {
+    const firstWithAudio = hymns.find(hymn => hymn.audioId);
+    if (firstWithAudio) {
+      currentHymnId = firstWithAudio.id;
+      updatePlayerForHymn(firstWithAudio);
+    }
+  }
+}
+
+/* ------------------- SETTINGS / THEME ------------------- */
 
 function toggleTheme() {
   document.body.classList.toggle("dark");
-  saveSettings();
+  const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+  settings.dark = document.body.classList.contains("dark");
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
-function toggleLanguage() {
-  language = language === "am" ? "en" : "am";
-
-  document.getElementById("languageButton").textContent =
-    language === "am" ? "አማ" : "EN";
-
-  saveSettings();
-  toast(language === "am" ? "ወደ አማርኛ" : "English selected");
+function loadSettings() {
+  try {
+    const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    if (settings.dark) document.body.classList.add("dark");
+    if (settings.fontSize) fontSize = settings.fontSize;
+  } catch {}
 }
 
-/* AUDIO */
-
-document.getElementById("readerAudioInput")
-.addEventListener("change",event => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const url = URL.createObjectURL(file);
-  const player = document.getElementById("audioPlayer");
-
-  player.src = url;
-  player.play().catch(() => {});
-});
-
-/* TOAST */
-
-let toastTimer;
+function updateSettings() {
+  updateStats();
+  document.getElementById("storageStatus").textContent =
+    audioDb ? "IndexedDB ✓" : "በመክፈት ላይ...";
+}
 
 function toast(message) {
-  const el = document.getElementById("toast");
+  const element = document.getElementById("toast");
+  element.textContent = message;
+  element.classList.add("show");
 
-  el.textContent = message;
-  el.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    el.classList.remove("show");
-  },3500);
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => element.classList.remove("show"), 3300);
 }
 
-/* EVENT LISTENERS */
+/* ------------------- EXPORT / IMPORT ------------------- */
 
-document.getElementById("autoFormatButton")
-.addEventListener("click",() => {
-  if (formatPastedHymn()) {
-    saveManualHymn();
-  }
-});
+function exportHymns() {
+  const payload = {
+    app: "Mahlete Tsion",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    hymns
+  };
 
-document.getElementById("newVerses")
-.addEventListener("paste",handleStanzasPaste);
-
-document.getElementById("saveHymnButton")
-.addEventListener("click",saveManualHymn);
-
-document.getElementById("importClipboardButton")
-.addEventListener("click",importClipboard);
-
-document.getElementById("dismissClipboardButton")
-.addEventListener("click",() => {
-  document.getElementById("clipboardBanner").classList.remove("show");
-  pendingClipboardText = "";
-});
-
-document.getElementById("themeButton")
-.addEventListener("click",toggleTheme);
-
-document.getElementById("languageButton")
-.addEventListener("click",toggleLanguage);
-
-document.getElementById("homeSearch")
-.addEventListener("keydown",event => {
-  if (event.key === "Enter") searchFromHome();
-});
-
-document.addEventListener("visibilitychange",() => {
-  if (document.visibilityState === "visible") {
-    checkClipboard(false);
-  }
-});
-
-window.addEventListener("focus",() => {
-  checkClipboard(false);
-});
-
-/* SERVICE WORKER */
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load",() => {
-    navigator.serviceWorker.register("/sw.js")
-      .then(registration => {
-        console.log("Service worker registered:",registration.scope);
-      })
-      .catch(error => {
-        console.warn("Service worker registration failed:",error);
-      });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: "application/json"
   });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "mahlete-tsion-hymns.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  toast("የመዝሙር መዝገቡ ወጥቷል።");
 }
 
-/* START APP */
+async function importHymns(file) {
+  if (!file) return;
 
-loadApp();
-processShareTarget();
+  try {
+    const data = JSON.parse(await file.text());
+    const imported = Array.isArray(data) ? data : data.hymns;
 
-setTimeout(() => checkClipboard(false),800);
+    if (!Array.isArray(imported)) {
+      throw new Error("Invalid hymn backup.");
+    }
 
+    const known = new Set(hymns.map(makeFingerprint));
+    let count = 0;
+
+    for (const item of imported) {
+      if (!item || !item.title) continue;
+
+      const hymn = {
+        id: makeId(),
+        number: nextHymnNumber(),
+        title: String(item.title),
+        category: item.category || "ሌሎች",
+        chorus: item.chorus || "",
+        verses: Array.isArray(item.verses) ? item.verses : [],
+        favorite: Boolean(item.favorite),
+        audioId: null,
+        createdAt: Date.now()
+      };
+
+      const fingerprint = makeFingerprint(hymn);
+      if (known.has(fingerprint)) continue;
+
+      hymns.push(hymn);
+      known.add(fingerprint);
+      count++;
+    }
+
+    saveHymns();
+    renderHymns();
+    toast(`${count} መዝሙር ከመዝገቡ ተመልሷል።`);
+  } catch (error) {
+    console.error(error);
+    toast("ፋይሉን ማንበብ አልተቻለም።");
+  }
+}
+
+/* ------------------- INITIALIZATION ------------------- */
+
+async function initializeApp() {
+  loadHymns();
+  loadSettings();
+
+  try {
+    await openAudioDatabase();
+    document.getElementById("storageStatus").textContent = "IndexedDB ✓";
+  } catch (error) {
+    console.error("Audio database could not be opened:", error);
+    document.getElementById("storageStatus").textContent = "Unavailable";
+    toast("የዜማ ማከማቻው መክፈት አልተቻለም።");
+  }
+
+  renderHymns();
+  updateStats();
+  updateSettings();
+
+  // Restore the last selected hymn for the player display.
+  const firstWithAudio = hymns.find(hymn => hymn.audioId);
+  if (firstWithAudio) {
+    currentHymnId = firstWithAudio.id;
+    updatePlayerForHymn(firstWithAudio);
+  }
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("/sw.js").catch(error => {
+      console.warn("Service worker registration failed:", error);
+    });
+  }
+}
+
+initializeApp();
 </script>
 </body>
 </html>
